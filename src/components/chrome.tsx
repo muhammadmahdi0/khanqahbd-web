@@ -134,7 +134,7 @@ export function Header(){
         </div>
       </form>
       <Link href="/#live" className="ml-auto hidden items-center gap-2 rounded-full border border-green-400/60 px-3.5 py-2 text-xs font-extrabold uppercase tracking-widest text-green-300 min-[520px]:flex md:ml-0"><span className="live-dot h-2 w-2 rounded-full bg-green-400"/> Live</Link>
-      <button className="icon-btn !border-white/25 !bg-white/10 !text-white" onClick={toggleTheme} aria-label={dark?"Light mode":"Dark mode"}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
+      <button className="icon-btn ml-auto !border-white/25 !bg-white/10 !text-white md:ml-0" onClick={toggleTheme} aria-label={dark?"Light mode":"Dark mode"}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
       <button className="icon-btn !border-white/25 !bg-white/10 !text-white xl:hidden" onClick={()=>setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
     {open&&<div className="max-h-[78vh] overflow-y-auto border-t border-white/10 px-4 py-3 text-white xl:hidden" style={{background:"#132232"}}>
