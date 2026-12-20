@@ -1,0 +1,42 @@
+# AGENTS.md — khanqahbd-web
+
+Modern redesign of khanqahbd.com. Next.js 16 (App Router) + React 19 + Tailwind 4 +
+lucide-react. Deployed on Vercel (`sin1`); push = auto-deploy.
+
+## Rules
+
+- **No original function may be missing.** Preserve original routes exactly
+  (`/bayanaat/category/[slug]/[[...page]]`, `/bayan/[id]`, `/search/[[...page]]`,
+  `/ashaars/[[...rest]]` incl. `voice/`, `poet/`, `category/…/q/…`,
+  `/books/category/[slug]/[[...page]]`, `/books/series/[series]/category/[slug]/[[...page]]`,
+  `/documents/[lang]`, `/selected-bayanaat/[slug]` (+`/clips/[page]`),
+  `/selected-bayanaat-list/[[...page]]`, `/cds/[[...rest]]`, `/asfaar`, `/ask-hazrat`, …).
+  Full mapping in `SPEC.md` — update it when behaviour changes.
+- **Before every commit, update README.md, AGENTS.md and SPEC.md** to match the change.
+- **Banners:** keep every banner type (3 hero carousel banners from `home.banners`,
+  header artwork, Home Banner `latestLandscape`, clip poster thumbnails, Malfuj
+  posters, banners strip), presented in the new design (arch frames, teal-gold
+  overlays, glass captions, lightbox). Download buttons ONLY where the original
+  had them: Home Banner + Posters. Never on hero/header/clip banners.
+- **Data:** real API only — `https://api.khanqahbd.com/v1/` via `src/lib/api.ts`
+  (base override `KHANQAH_API_BASE`, see `src/lib/config.ts`). No bundle scraping /
+  endpoint guessing. Server-side fetching, ISR (home 600s, lists 1800s) + short
+  timeouts; pages must render when the API is down. Never invent content titles;
+  fallbacks are only `src/data/books.json` (343 books, dead ids removed — do not
+  re-add), the verified seed bayan 5302, and the 3 verified banner URLs.
+  Live status polls `/api/on-air` (proxy) every 60s; stream
+  `https://api.khanqahbd.com/live`, play only while ON AIR, append `?r=` on
+  off→on transition. Subscribe/Ask Hazrat POST through `/api/subscribe` and
+  `/api/ask-hazrat` proxies with validation — never submit test data upstream.
+- **Design tokens:** deep teal `#063f3a/#0a5c50`, gold `#c9a227/#e3c565`, warm ivory
+  `#faf6ec`; dark = deep green-charcoal + gold. Fonts: Poppins (English), Hind Siliguri
+  (Bengali), Amiri (Arabic). English nav as original + Bengali subtitles. Mobile-first,
+  symmetric layout, both themes polished. CSS variables in `src/app/globals.css`
+  (`--bg/--surface/--text/--muted/--border/--teal/--gold`) — use them, don't hard-code
+  light-only colours.
+- **Audio:** one global player (`PlayerProvider` in `src/components/chrome.tsx`) for
+  rows, details and live. Keep speed/share/download/next-prev/MediaSession.
+- Countdown: compute next occurrence of API `next-majlis` day+time in Asia/Dhaka
+  (ignore buggy `secondsLeft`); fallback schedule Tue 16:30 "After Asar", Fri 13:00,
+  monthly 2nd Thursday 16:30. Don't regress to the original buggy countdown.
+- Verify `npm run build` passes before pushing.
