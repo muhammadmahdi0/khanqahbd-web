@@ -117,29 +117,29 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
   const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;
   const isCurrent=current?.category==="live";
   return <section id="live" className="mt-5 grid gap-3 scroll-mt-24 md:mt-6 md:gap-4 lg:grid-cols-5">
-    <div className="pattern rounded-3xl p-5 text-white md:rounded-[2rem] md:p-6 lg:col-span-3" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)"}}>
+    <div className="pattern flex min-h-[13.5rem] flex-col rounded-3xl p-5 text-white md:min-h-0 md:rounded-[2rem] md:p-6 lg:col-span-3" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)"}}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-xl font-extrabold"><Radio style={{color:"#e3c565"}}/> Live Broadcasting</h2>
         <span className="flex items-center gap-2 rounded-full px-3 py-1 text-xs font-extrabold tracking-widest"
           style={{background:live?"#b91c1c":"rgba(255,255,255,.14)",color:"#fff"}}>
           <span className={`h-2 w-2 rounded-full bg-white ${live?"live-dot":"opacity-50"}`}/>{live?"ON AIR":"OFFAIR"}</span>
       </div>
-      <p className="bn mt-2 text-white/80">{live?"সরাসরি মজলিস চলছে — এখনই শুনুন।":"এই মুহূর্তে সরাসরি সম্প্রচার বন্ধ আছে। পরবর্তী মজলিসে আবার শুনতে পারবেন, ইনশাআল্লাহ।"}</p>
+      <p className="bn mb-5 mt-2 text-white/80">{live?"সরাসরি মজলিস চলছে — এখনই শুনুন।":"এই মুহূর্তে সরাসরি সম্প্রচার বন্ধ আছে। পরবর্তী মজলিসে আবার শুনতে পারবেন, ইনশাআল্লাহ।"}</p>
       <button disabled={!live||!streamUrl} onClick={()=>isCurrent?toggle():streamUrl&&play({id:"live",title:"Live Broadcasting — KhanqahBD",file:streamUrl,category:"live"})}
-        className="btn btn-gold mt-5 disabled:cursor-not-allowed disabled:opacity-45">
+        className="btn btn-gold mt-auto self-start disabled:cursor-not-allowed disabled:opacity-45" style={{marginTop:"auto"}}>
         <Play size={17}/> {live?(isCurrent&&playing?"Pause Live":"Play Live"):"Live is Offair"}</button>
     </div>
-    <div className="card p-5 md:p-6 lg:col-span-2">
+    <div className="card flex min-h-[13.5rem] flex-col p-5 md:min-h-0 md:p-6 lg:col-span-2">
       <h2 className="flex items-center gap-2 text-lg font-extrabold"><CalendarDays style={{color:"var(--gold)"}}/> Next Majlis</h2>
       <p className="mt-1 font-bold" style={{color:"var(--teal)"}}>{next.label}</p>
       <p className="text-sm" style={{color:"var(--muted)"}}>{next.when}</p>
-      <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+      <div className="mb-4 mt-4 grid grid-cols-4 gap-2 text-center">
         {[[dd,"Days"],[hh,"Hours"],[mm,"Mins"],[ss,"Secs"]].map(([v,l])=>
           <div key={l} className="rounded-2xl py-3" style={{background:"var(--surface2)"}}>
             <p className="text-2xl font-extrabold tabular-nums">{String(v).padStart(2,"0")}</p>
             <p className="text-[10px] font-bold uppercase tracking-widest" style={{color:"var(--muted)"}}>{l}</p></div>)}
       </div>
-      <button className="btn btn-teal mt-4 w-full justify-center" onClick={()=>setModal(true)}><MapPin size={16}/> Schedule &amp; Map</button>
+      <button className="btn btn-teal mt-auto w-full justify-center" style={{marginTop:"auto"}} onClick={()=>setModal(true)}><MapPin size={16}/> Schedule &amp; Map</button>
     </div>
     {modal&&<div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label="Schedule and map" onClick={()=>setModal(false)}>
       <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6" style={{background:"var(--surface)"}} onClick={e=>e.stopPropagation()}>
@@ -160,7 +160,7 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
 export function ContactAppSearch(){
   const [q,setQ]=useState(""); const router=useRouter();
   return <section className="mt-4 grid gap-3 md:mt-6 md:grid-cols-3 md:gap-4">
-    <div className="card flex h-full flex-col p-5 md:p-6">
+    <div className="card flex h-full min-h-[11.5rem] flex-col p-5 md:min-h-0 md:p-6">
       <h2 className="font-extrabold">Contact Us</h2>
       <div className="mt-3 space-y-2 text-sm">
         <a className="flex items-center gap-2 hover:text-[var(--teal)]" href={SITE.whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={16} style={{color:"var(--gold)"}}/> WhatsApp {SITE.whatsappLabel}</a>
@@ -168,14 +168,14 @@ export function ContactAppSearch(){
         <a className="flex items-center gap-2 hover:text-[var(--teal)]" href={`mailto:${SITE.email}`}><Mail size={16} style={{color:"var(--gold)"}}/> {SITE.email}</a>
       </div>
     </div>
-    <div className="card flex h-full flex-col p-5 md:p-6">
+    <div className="card flex h-full min-h-[11.5rem] flex-col p-5 md:min-h-0 md:p-6">
       <h2 className="font-extrabold">Get Mobile App</h2>
       <div className="mt-3 flex flex-col gap-2">
         <a href={SITE.play} target="_blank" rel="noreferrer" className="btn btn-teal justify-center"><Smartphone size={16}/> Google Play</a>
         <a href={SITE.appStore} target="_blank" rel="noreferrer" className="btn btn-ghost justify-center"><Smartphone size={16}/> App Store</a>
       </div>
     </div>
-    <div className="card pattern flex h-full flex-col p-5 md:p-6">
+    <div className="card pattern flex h-full min-h-[11.5rem] flex-col p-5 md:min-h-0 md:p-6">
       <h2 className="font-extrabold">Search Bayan</h2>
       <form className="mt-3 flex gap-2" role="search" onSubmit={e=>{e.preventDefault();if(q.trim())router.push(`/search?q=${encodeURIComponent(q.trim())}`);}}>
         <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search title…" aria-label="Search bayan"
@@ -207,7 +207,7 @@ export function SafarList({items}:{items?:SafarItem[]}){
       className="card flex h-full items-center gap-3 p-4 transition hover:-translate-y-0.5">
       <span className="arch flex h-11 w-10 flex-none items-center justify-center font-extrabold text-white"
         style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)",border:"1.5px solid #c9a227"}}>{i+1}</span>
-      <span className="min-w-0"><span className="line-clamp-2 font-bold leading-snug">{s.title}</span>
+      <span className="min-w-0"><span className="line-clamp-2 min-h-[2.7em] font-bold leading-snug">{s.title}</span>
         {s.audiosCount!==undefined&&<span className="text-xs" style={{color:"var(--muted)"}}>{s.audiosCount} audios</span>}</span>
     </Link></li>)}
   </ol>;

@@ -38,7 +38,7 @@ export function AudioList({items,detailBase="/bayan"}:{items:Item[];detailBase?:
       <div className="min-w-0 flex-1">
         <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 min-h-[2.7em] font-semibold leading-snug hover:text-[var(--teal)] md:min-h-0 md:truncate" title={i.title}>{i.title}
           {i.isNew&&<span className="ml-2 rounded-full px-2 py-0.5 align-middle text-[10px] font-extrabold uppercase tracking-widest text-white" style={{background:"#b91c1c"}}>New</span>}</Link>
-        <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs" style={{color:"var(--muted)"}}>
+        <p className="mt-0.5 flex h-4 flex-nowrap gap-x-3 overflow-hidden whitespace-nowrap text-xs" style={{color:"var(--muted)"}}>
           {i.voice&&<span>{i.voice}</span>}{i.poet&&<span>Poet: {i.poet}</span>}{meta(i).map((m,k)=>{const I=m.icon;return <span key={k} className="inline-flex items-center gap-1"><I size={12}/>{m.v}</span>})}
         </p></div>
       <span className="hidden text-sm md:block" style={{color:"var(--muted)"}}>{i.date?String(i.date).slice(0,10):"—"}</span>
@@ -100,7 +100,7 @@ export function ClipGrid({items}:{items:Item[]}){
           style={{background:"rgba(6,63,58,.75)",border:"1.5px solid #e3c565"}}><Play size={24} className="ml-1"/></span></span>
       </div>
       <div className="flex flex-1 flex-col p-3"><p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">{i.title}</p>
-        <p className="mt-auto pt-1 text-xs" style={{color:"var(--muted)"}}>{[i.date?.slice(0,10),i.size,i.views&&`${i.views} views`].filter(Boolean).join(" · ")}</p></div>
+        <p className="mt-auto min-h-4 pt-1 text-xs" style={{color:"var(--muted)"}}>{[i.date?.slice(0,10),i.size,i.views&&`${i.views} views`].filter(Boolean).join(" · ")||"\u00a0"}</p></div>
     </Link>)}</div>;
 }
 export function PosterGrid({items}:{items:Item[]}){
@@ -154,8 +154,8 @@ export function BookGrid({items}:{items:Item[]}){
       </a>
       <div className="flex flex-1 flex-col p-3">
         <h3 className="line-clamp-2 min-h-10 text-sm font-bold leading-snug" title={b.title}>{b.title}</h3>
-        {b.author&&<p className="line-clamp-1 min-h-4 text-xs" style={{color:"var(--muted)"}}>{b.author}</p>}
-        {(b.size||b.views)&&<p className="mt-0.5 text-[11px]" style={{color:"var(--muted)"}}>{[b.size,b.views&&`${b.views} views`].filter(Boolean).join(" · ")}</p>}
+        <p className="line-clamp-1 min-h-4 text-xs" style={{color:"var(--muted)"}}>{b.author||"\u00a0"}</p>
+        <p className="mt-0.5 min-h-4 text-[11px]" style={{color:"var(--muted)"}}>{[b.size,b.views&&`${b.views} views`].filter(Boolean).join(" · ")||"\u00a0"}</p>
         <div className="mt-auto flex gap-2 pt-2.5">
           <a href={b.file?`https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}`:undefined} target="_blank" rel="noreferrer" className="btn btn-teal flex-1 justify-center !px-2 !py-2 !text-xs"><BookOpen size={13}/> Read</a>
           <a href={b.file} download className="icon-btn !h-9 !w-9" aria-label={`Download ${b.title}`}><Download size={15}/></a>

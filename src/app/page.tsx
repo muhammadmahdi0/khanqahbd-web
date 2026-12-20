@@ -104,13 +104,13 @@ export default async function Home() {
     </section>
 
     <section className="mt-10 grid md:mt-14 gap-4 md:grid-cols-2">
-      <div className="pattern flex h-full flex-col rounded-3xl p-5 text-white md:rounded-[2rem] md:p-8"
+      <div className="pattern flex h-full min-h-[12rem] flex-col rounded-3xl p-5 text-white md:min-h-0 md:rounded-[2rem] md:p-8"
         style={{ background: "linear-gradient(150deg,#0a5c50,#042b27)" }}>
         <h2 className="text-xl font-extrabold">Subscribe for Updates</h2>
         <p className="bn mt-1.5 text-sm text-white/80">নতুন বয়ান ও মজলিসের খবর ইমেইলে পেতে সাবস্ক্রাইব করুন।</p>
         <div className="mt-4"><SubscribeForm compact /></div>
       </div>
-      <div className="card flex h-full flex-col justify-center p-5 md:p-8">
+      <div className="card flex h-full min-h-[12rem] flex-col justify-center p-5 md:min-h-0 md:p-8">
         <h2 className="flex items-center gap-2 text-xl font-extrabold">
           <MailQuestion style={{ color: "var(--gold)" }} /> Ask Hazrat
           <span className="bn text-base" style={{ color: "var(--gold)" }}>হযরতকে প্রশ্ন করুন</span>
