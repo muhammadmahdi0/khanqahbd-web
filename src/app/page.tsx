@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Info, MailQuestion } from "lucide-react";
 import { getFallbackBooks, getHome, getNextMajlis, KNOWN_BANNERS, type Item } from "@/lib/api";
 import { AudioList, ClipGrid, PosterGrid, SectionHead } from "@/components/ui";
-import { BannerStrip, ContactAppSearch, Hero, LiveAndCountdown, QuoteBanner, SafarList } from "@/components/home";
+import { ContactAppSearch, Hero, LiveAndCountdown, QuoteBanner, SafarList } from "@/components/home";
 import { PopupModal, SubscribeForm } from "@/components/forms";
 
 export const revalidate = 600;
@@ -43,8 +43,6 @@ export default async function Home() {
       nextMajlis={nextMajlisApi ?? home?.nextMajlis ?? null} />
     <ContactAppSearch />
     <QuoteBanner doc={home?.latestLandscape ?? null} />
-    <div className="mt-9 md:mt-12"><SectionHead title="Banners" bn="ব্যানারসমূহ" /></div>
-    <BannerStrip banners={banners} />
 
     <Section title="Juma Lectures" bn="জুমার বয়ান" desc="Before Juma Bayan and After Juma Majlis"
       href={cat("juma-bayan")} items={home?.jumaBayan ?? []} />
