@@ -270,7 +270,7 @@ export function AppPromo(){
         </div>
       </div>
       <div className="mx-auto w-52 overflow-hidden rounded-[2rem] border-4 shadow-2xl md:w-60" style={{borderColor:"#132232"}}>
-        <Image src={SITE.banner2} alt="KhanqahBD app" width={480} height={960} className="aspect-[9/16] w-full object-cover"/>
+        <Image src="/app-home.png" alt="KhanqahBD mobile app home screen" width={540} height={1200} className="aspect-[9/19] w-full object-cover object-top"/>
       </div>
     </div>
   </section>;
