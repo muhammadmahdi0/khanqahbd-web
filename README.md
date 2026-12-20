@@ -68,3 +68,4 @@ and the 3 verified hero banner URLs. No invented titles are ever shown.
 - Bayan/kobita detail share: WhatsApp, Telegram, Facebook, copy link
 - Sticky glass header with dropdowns, mobile drawer + bottom nav, dark/light
   toggle, SEO/OG metadata, PWA manifest
+- Banners are shown clean and whole — no overlay text/gradient/buttons; titles and CTAs sit below the hero banner, Home Banner download is in its caption row. Original logo + header name artwork restored from khanqahbd.com/assets/images/.

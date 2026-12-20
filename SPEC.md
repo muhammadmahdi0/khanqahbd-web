@@ -61,3 +61,4 @@ info@khanqahbd.com, Play `com.khanqahbd`, App Store id1537836388.
   english 18, selected-bayanaat-list 0, cds 0.
 - Fallbacks only when API unreachable: `src/data/books.json` (343), seed bayan 5302,
   3 verified banner URLs. Never invented titles.
+- Banner presentation (2026-12-20 user correction): banners clean/whole, nothing overlaid; download only Home Banner + Posters, below the image. Original logo + name artwork restored.

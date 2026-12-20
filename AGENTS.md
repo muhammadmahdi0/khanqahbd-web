@@ -40,3 +40,4 @@ lucide-react. Deployed on Vercel (`sin1`); push = auto-deploy.
   (ignore buggy `secondsLeft`); fallback schedule Tue 16:30 "After Asar", Fri 13:00,
   monthly 2nd Thursday 16:30. Don't regress to the original buggy countdown.
 - Verify `npm run build` passes before pushing.
+- **Banners must be shown clean and whole:** no text, gradient, caption or button over any banner image (hero, Home Banner, banner strip, posters). Titles/CTAs go below the banner; the Home Banner download is a small button in the caption row below the image. Original logo (`khanqahbd.com/assets/images/logo.png`) and header name artwork (`hazrat-shaikh-name.png`, `khalifa-mijaaz-e-bait.png`, `hazrat-wala-name.png`) are restored in header/footer/home — do not replace them with invented marks.

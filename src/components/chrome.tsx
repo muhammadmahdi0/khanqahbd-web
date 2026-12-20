@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { BookOpen, ChevronDown, Download, Headphones, Home, Menu, Moon, Pause, Play, Radio, Search, Share2, SkipBack, SkipForward, Sun, Volume2, VolumeX, X } from "lucide-react";
 import { NAV, SITE } from "@/lib/site";
@@ -79,8 +80,8 @@ export function PlayerProvider({children}:{children:React.ReactNode}){
 
 /* ---------------- header / drawer / bottom nav ---------------- */
 function Logo(){return <Link href="/" className="flex items-center gap-2.5" aria-label="KhanqahBD home">
-  <span className="arch flex h-11 w-10 items-end justify-center pb-1.5" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)",border:"1.5px solid #c9a227"}}>
-    <span className="block h-2.5 w-2.5 rounded-full" style={{background:"#e3c565"}}/></span>
+  <span className="flex h-12 items-center rounded-2xl bg-white px-2 py-1 shadow-sm ring-1 ring-black/5">
+    <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={120} height={48} priority className="h-10 w-auto object-contain"/></span>
   <span className="leading-tight"><span className="block text-[15px] font-extrabold tracking-wide">KHANQAH<span style={{color:"var(--gold)"}}>BD</span></span>
   <span className="bn block text-[11px]" style={{color:"var(--muted)"}}>খানকাহ ইমদাদিয়া আশরাফিয়া আখতারিয়া</span></span></Link>}
 

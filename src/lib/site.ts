@@ -14,6 +14,11 @@ export const SITE = {
   address: "Khanqah Imdadia Ashrafia Akhtaria, 44/6 DhalkaNagar, Ganderia, Dhaka 1204, Bangladesh",
   mapEmbed: "https://www.google.com/maps?q=Baitul+Haque+Jame+Masjid+Dhalka+Nagar+Dhaka&output=embed",
   banner2: "https://api.khanqahbd.com/storage/others/5ea82a865d712-banner-2.jpg",
+  // original header artwork from khanqahbd.com (verified live 2026-12-20)
+  logo: "https://khanqahbd.com/assets/images/logo.png",
+  shaikhName: "https://khanqahbd.com/assets/images/hazrat-shaikh-name.png",
+  khalifa: "https://khanqahbd.com/assets/images/khalifa-mijaaz-e-bait.png",
+  walaName: "https://khanqahbd.com/assets/images/hazrat-wala-name.png",
   original: "https://khanqahbd.com",
 };
 export type NavItem = { label: string; href: string; children?: {label:string;href:string}[] };
