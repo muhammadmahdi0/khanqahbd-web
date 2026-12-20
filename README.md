@@ -70,3 +70,4 @@ and the 3 verified hero banner URLs. No invented titles are ever shown.
   toggle, SEO/OG metadata, PWA manifest
 - Banners are shown clean and whole — no overlay text/gradient/buttons; titles and CTAs sit below the hero banner, Home Banner download is in its caption row. Original logo + header name artwork restored from khanqahbd.com/assets/images/.
 - Mobile optimisation (2026-12-20): compact header/logo, full-bleed clean hero banner, stacked CTAs, 44px touch targets, 16px inputs (no iOS zoom), player controls visible on mobile above bottom nav, footer clearance for bottom nav, snap rails, tighter section spacing/grids, reduced-motion support.
+- Equal-height cards (2026-12-20 user correction): every card grid/rail uses h-full flex columns, fixed image aspect, two-line title reserve and mt-auto footers so mobile cards in a row are the same size. Header logo is flex-none with explicit square size so desktop nav/search can never squeeze it out.

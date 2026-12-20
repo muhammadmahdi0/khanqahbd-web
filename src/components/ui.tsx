@@ -36,7 +36,7 @@ export function AudioList({items,detailBase="/bayan"}:{items:Item[];detailBase?:
       style={{borderColor:"var(--border)"}}>
       <span className="hidden text-sm font-bold md:block" style={{color:"var(--gold)"}}>{i.id}</span>
       <div className="min-w-0 flex-1">
-        <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 font-semibold leading-snug hover:text-[var(--teal)] md:truncate" title={i.title}>{i.title}
+        <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 min-h-[2.7em] font-semibold leading-snug hover:text-[var(--teal)] md:min-h-0 md:truncate" title={i.title}>{i.title}
           {i.isNew&&<span className="ml-2 rounded-full px-2 py-0.5 align-middle text-[10px] font-extrabold uppercase tracking-widest text-white" style={{background:"#b91c1c"}}>New</span>}</Link>
         <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs" style={{color:"var(--muted)"}}>
           {i.voice&&<span>{i.voice}</span>}{i.poet&&<span>Poet: {i.poet}</span>}{meta(i).map((m,k)=>{const I=m.icon;return <span key={k} className="inline-flex items-center gap-1"><I size={12}/>{m.v}</span>})}
@@ -92,15 +92,15 @@ export function PageHead({title,bn,desc}:{title:string;bn?:string;desc?:string})
 }
 export function ClipGrid({items}:{items:Item[]}){
   return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-    {items.map(i=><Link key={i.id} href={`/clip/${i.id}`} className="card group overflow-hidden transition hover:-translate-y-1">
-      <div className="relative aspect-[4/5]" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)"}}>
+    {items.map(i=><Link key={i.id} href={`/clip/${i.id}`} className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
+      <div className="relative aspect-[4/5] flex-none" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)"}}>
         {i.image&&<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,240px" className="object-cover"/>}
         {i.duration&&<span className="absolute bottom-2 right-2 rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-bold text-white">{i.duration}</span>}
         <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition group-hover:scale-110"
           style={{background:"rgba(6,63,58,.75)",border:"1.5px solid #e3c565"}}><Play size={24} className="ml-1"/></span></span>
       </div>
-      <div className="p-3"><p className="line-clamp-2 text-sm font-semibold">{i.title}</p>
-        <p className="mt-1 text-xs" style={{color:"var(--muted)"}}>{[i.date?.slice(0,10),i.size,i.views&&`${i.views} views`].filter(Boolean).join(" · ")}</p></div>
+      <div className="flex flex-1 flex-col p-3"><p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">{i.title}</p>
+        <p className="mt-auto pt-1 text-xs" style={{color:"var(--muted)"}}>{[i.date?.slice(0,10),i.size,i.views&&`${i.views} views`].filter(Boolean).join(" · ")}</p></div>
     </Link>)}</div>;
 }
 export function PosterGrid({items}:{items:Item[]}){
@@ -110,23 +110,23 @@ export function PosterGrid({items}:{items:Item[]}){
   const docs=items.filter(isPdf);
   return <>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-      {posters.map(i=><div key={i.id} className="card group overflow-hidden">
-        <button className="relative block aspect-[3/4] w-full" onClick={()=>setSel(i)} aria-label={`View poster ${i.title}`}
+      {posters.map(i=><div key={i.id} className="card group flex h-full flex-col overflow-hidden">
+        <button className="relative block aspect-[3/4] w-full flex-none" onClick={()=>setSel(i)} aria-label={`View poster ${i.title}`}
           style={{background:"linear-gradient(165deg,#0a5c50,#063f3a)"}}>
           {i.image?<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,300px" className="object-cover"/>
           :<span className="pattern flex h-full flex-col items-center justify-center gap-2 p-4 text-center text-white">
             <span className="ar text-2xl" style={{color:"#e3c565"}}>ملفوظات</span><span className="font-bold">{i.title}</span></span>}
         </button>
-        <div className="flex items-center justify-between gap-2 p-3">
-          <p className="truncate text-sm font-semibold">{i.title}</p>
+        <div className="mt-auto flex items-center justify-between gap-2 p-3">
+          <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">{i.title}</p>
           {(i.file||i.image)&&<a className="icon-btn !h-9 !w-9" href={i.file||i.image} download aria-label={`Download ${i.title}`}><Download size={15}/></a>}
         </div></div>)}
     </div>
     {docs.length>0&&<div className="mt-10"><SectionHead title="PDF Documents" bn="পিডিএফ ডকুমেন্ট"/>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{docs.map(i=>
-        <div key={i.id} className="card flex items-center gap-3 p-4">
+        <div key={i.id} className="card flex h-full items-center gap-3 p-4">
           <FileText style={{color:"var(--gold)"}}/>
-          <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{i.title}</span>
+          <span className="min-w-0 flex-1"><span className="line-clamp-2 font-semibold leading-snug">{i.title}</span>
             {i.size&&<span className="text-xs" style={{color:"var(--muted)"}}>{i.size}</span>}</span>
           <a href={`https://docs.google.com/viewer?url=${encodeURIComponent(i.file??"")}`} target="_blank" rel="noreferrer"
             className="btn btn-teal !px-3 !py-2 !text-xs">Read</a>
@@ -146,17 +146,17 @@ export function PosterGrid({items}:{items:Item[]}){
 }
 export function BookGrid({items}:{items:Item[]}){
   return <div className="grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
-    {items.map(b=><article key={b.id} className="card group overflow-hidden transition hover:-translate-y-1">
-      <a href={b.file?`https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}`:undefined} target="_blank" rel="noreferrer" className="relative block aspect-[3/4]" aria-label={`Read ${b.title}`}
+    {items.map(b=><article key={b.id} className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
+      <a href={b.file?`https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}`:undefined} target="_blank" rel="noreferrer" className="relative block aspect-[3/4] flex-none" aria-label={`Read ${b.title}`}
         style={{background:"linear-gradient(165deg,#0a5c50,#063f3a)"}}>
         {b.image?<Image src={b.image} alt={`Cover of ${b.title}`} fill sizes="(max-width:640px)50vw,200px" className="object-cover"/>
         :<span className="pattern flex h-full items-center justify-center p-4 text-center font-bold text-white">{b.title}</span>}
       </a>
-      <div className="p-3">
-        <h3 className="line-clamp-2 min-h-10 text-sm font-bold" title={b.title}>{b.title}</h3>
-        {b.author&&<p className="truncate text-xs" style={{color:"var(--muted)"}}>{b.author}</p>}
+      <div className="flex flex-1 flex-col p-3">
+        <h3 className="line-clamp-2 min-h-10 text-sm font-bold leading-snug" title={b.title}>{b.title}</h3>
+        {b.author&&<p className="line-clamp-1 min-h-4 text-xs" style={{color:"var(--muted)"}}>{b.author}</p>}
         {(b.size||b.views)&&<p className="mt-0.5 text-[11px]" style={{color:"var(--muted)"}}>{[b.size,b.views&&`${b.views} views`].filter(Boolean).join(" · ")}</p>}
-        <div className="mt-2.5 flex gap-2">
+        <div className="mt-auto flex gap-2 pt-2.5">
           <a href={b.file?`https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}`:undefined} target="_blank" rel="noreferrer" className="btn btn-teal flex-1 justify-center !px-2 !py-2 !text-xs"><BookOpen size={13}/> Read</a>
           <a href={b.file} download className="icon-btn !h-9 !w-9" aria-label={`Download ${b.title}`}><Download size={15}/></a>
         </div></div></article>)}

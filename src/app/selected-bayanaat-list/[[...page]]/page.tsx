@@ -14,12 +14,12 @@ export default async function Page({params}:{params:Promise<{page?:string[]}>}){
     {result.items.length?<>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {result.items.map(i=><Link key={i.slug||i.id} href={`/selected-bayanaat/${i.slug||i.id}`}
-          className="card group overflow-hidden transition hover:-translate-y-1">
-          <div className="relative aspect-[16/10]" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)"}}>
+          className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
+          <div className="relative aspect-[16/10] flex-none" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)"}}>
             {i.image&&<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,300px" className="object-cover"/>}
           </div>
-          <div className="p-3"><p className="line-clamp-2 font-bold">{i.title}</p>
-            {i.count!==undefined&&<p className="mt-1 text-xs" style={{color:"var(--muted)"}}>{i.count} audios</p>}</div>
+          <div className="flex flex-1 flex-col p-3"><p className="line-clamp-2 min-h-11 font-bold leading-snug">{i.title}</p>
+            {i.count!==undefined&&<p className="mt-auto pt-1 text-xs" style={{color:"var(--muted)"}}>{i.count} audios</p>}</div>
         </Link>)}
       </div>
       <Pagination page={p} lastPage={result.totalPages} base="/selected-bayanaat-list"/>

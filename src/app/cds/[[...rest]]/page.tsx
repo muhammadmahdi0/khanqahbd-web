@@ -15,10 +15,10 @@ export default async function Page({params}:{params:Promise<{rest?:string[]}>}){
       desc={result.total!==undefined?`${result.total} CDs`:undefined}/>
     {result.items.length?<>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {result.items.map(i=><div key={i.id} className="card flex items-center gap-3 p-4">
+        {result.items.map(i=><div key={i.id} className="card flex h-full items-center gap-3 p-4">
           <PlayButton item={i} queue={result.items}/>
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-bold" title={i.title}>{i.title}</span>
+            <span className="line-clamp-2 min-h-[2.7em] font-bold leading-snug" title={i.title}>{i.title}</span>
             <span className="text-xs" style={{color:"var(--muted)"}}>
               {[i.date?.slice(0,10),i.size,i.views&&`${i.views} views`].filter(Boolean).join(" · ")}</span>
           </span>

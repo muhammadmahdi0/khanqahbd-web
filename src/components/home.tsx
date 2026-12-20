@@ -160,7 +160,7 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
 export function ContactAppSearch(){
   const [q,setQ]=useState(""); const router=useRouter();
   return <section className="mt-4 grid gap-3 md:mt-6 md:grid-cols-3 md:gap-4">
-    <div className="card p-5 md:p-6">
+    <div className="card flex h-full flex-col p-5 md:p-6">
       <h2 className="font-extrabold">Contact Us</h2>
       <div className="mt-3 space-y-2 text-sm">
         <a className="flex items-center gap-2 hover:text-[var(--teal)]" href={SITE.whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={16} style={{color:"var(--gold)"}}/> WhatsApp {SITE.whatsappLabel}</a>
@@ -168,14 +168,14 @@ export function ContactAppSearch(){
         <a className="flex items-center gap-2 hover:text-[var(--teal)]" href={`mailto:${SITE.email}`}><Mail size={16} style={{color:"var(--gold)"}}/> {SITE.email}</a>
       </div>
     </div>
-    <div className="card p-5 md:p-6">
+    <div className="card flex h-full flex-col p-5 md:p-6">
       <h2 className="font-extrabold">Get Mobile App</h2>
       <div className="mt-3 flex flex-col gap-2">
         <a href={SITE.play} target="_blank" rel="noreferrer" className="btn btn-teal justify-center"><Smartphone size={16}/> Google Play</a>
         <a href={SITE.appStore} target="_blank" rel="noreferrer" className="btn btn-ghost justify-center"><Smartphone size={16}/> App Store</a>
       </div>
     </div>
-    <div className="card pattern p-5 md:p-6">
+    <div className="card pattern flex h-full flex-col p-5 md:p-6">
       <h2 className="font-extrabold">Search Bayan</h2>
       <form className="mt-3 flex gap-2" role="search" onSubmit={e=>{e.preventDefault();if(q.trim())router.push(`/search?q=${encodeURIComponent(q.trim())}`);}}>
         <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search title…" aria-label="Search bayan"
@@ -204,10 +204,10 @@ export function SafarList({items}:{items?:SafarItem[]}){
   const list: SafarItem[]=items?.length?items:SAFAR.map(t=>({title:t,slug:""}));
   return <ol className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 md:gap-3 lg:grid-cols-4">
     {list.map((s,i)=><li key={s.slug+s.title}><Link href={s.slug?`/bayanaat/category/${s.slug}`:"/asfaar"}
-      className="card flex items-center gap-3 p-4 transition hover:-translate-y-0.5">
+      className="card flex h-full items-center gap-3 p-4 transition hover:-translate-y-0.5">
       <span className="arch flex h-11 w-10 flex-none items-center justify-center font-extrabold text-white"
         style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)",border:"1.5px solid #c9a227"}}>{i+1}</span>
-      <span className="min-w-0"><span className="block truncate font-bold">{s.title}</span>
+      <span className="min-w-0"><span className="line-clamp-2 font-bold leading-snug">{s.title}</span>
         {s.audiosCount!==undefined&&<span className="text-xs" style={{color:"var(--muted)"}}>{s.audiosCount} audios</span>}</span>
     </Link></li>)}
   </ol>;
@@ -218,11 +218,11 @@ export function BannerStrip({banners}:{banners:Banner[]}){
   if(banners.length<2)return null;
   return <section className="mt-12">
     <div className="no-scrollbar -mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 sm:-mx-4 sm:gap-4 sm:px-4">
-      {banners.map((b,n)=>{const src=b.image;return <figure key={src} className="card group w-[78vw] max-w-80 flex-none snap-center overflow-hidden sm:w-72 md:w-96 md:max-w-none">
+      {banners.map((b,n)=>{const src=b.image;return <figure key={src} className="card group flex w-[78vw] max-w-80 flex-none snap-center flex-col overflow-hidden sm:w-72 md:w-96 md:max-w-none">
         <button className="relative block aspect-[16/9] w-full" onClick={()=>setSel(src)} aria-label={`View banner ${n+1}`}>
           <Image src={src} alt={`KhanqahBD banner ${n+1}`} fill sizes="384px" className="object-cover transition group-hover:scale-105"/>
         </button>
-        <figcaption className="flex items-center justify-between p-3">
+        <figcaption className="mt-auto flex items-center justify-between p-3">
           <span className="text-xs font-bold uppercase tracking-widest" style={{color:"var(--muted)"}}>Banner {n+1}</span>
         </figcaption></figure>})}
     </div>

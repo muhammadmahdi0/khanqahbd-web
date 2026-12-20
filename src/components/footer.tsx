@@ -7,7 +7,7 @@ export default function Footer(){
   return <footer className="pattern mt-16 text-white" style={{background:"linear-gradient(160deg,#0a5c50,#042b27)"}}>
     <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 md:py-14 lg:grid-cols-4">
       <div>
-        <span className="inline-flex items-center rounded-2xl bg-white px-3 py-2"><Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={160} height={56} className="h-12 w-auto object-contain"/></span>
+        <span className="inline-flex items-center rounded-2xl bg-white px-3 py-2"><Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} className="h-12 w-12 flex-none object-contain"/></span>
         <p className="mt-3 text-lg font-extrabold tracking-wide">KHANQAH<span style={{color:"#e3c565"}}>BD</span></p>
         <p className="mt-1 text-xs font-bold uppercase tracking-widest text-white/70">{SITE.khanqah}</p>
         <p className="mt-4 text-sm leading-relaxed text-white/80">{SITE.hazrat} — teachings for Tazkia-e-Nafs: bayan, kobita, books and live majlis.</p>

@@ -82,13 +82,13 @@ export default async function Home() {
     <section className="mt-9 md:mt-12">
       <SectionHead title="Books" bn="কিতাব" desc="Bangla · Urdu · English" href="/books/category/bangla-books" />
       <div className="no-scrollbar -mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-2 sm:-mx-4 sm:gap-4 sm:px-4">
-        {books.map((b) => <article key={b.id} className="card w-36 flex-none snap-start overflow-hidden sm:w-40 transition hover:-translate-y-1">
+        {books.map((b) => <article key={b.id} className="card flex w-36 flex-none snap-start flex-col overflow-hidden sm:w-40 transition hover:-translate-y-1">
           <a href={b.file ? `https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}` : undefined}
             target="_blank" rel="noreferrer" className="relative block aspect-[3/4]" aria-label={`Read ${b.title}`}
             style={{ background: "linear-gradient(165deg,#0a5c50,#063f3a)" }}>
             {b.image && <Image src={b.image} alt={`Cover of ${b.title}`} fill sizes="160px" className="object-cover" />}
           </a>
-          <p className="line-clamp-2 p-3 text-sm font-bold" title={b.title}>{b.title}</p>
+          <p className="line-clamp-2 min-h-[3.4rem] p-3 text-sm font-bold leading-snug" title={b.title}>{b.title}</p>
         </article>)}
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -106,13 +106,13 @@ export default async function Home() {
     </section>
 
     <section className="mt-10 grid md:mt-14 gap-4 md:grid-cols-2">
-      <div className="pattern rounded-[2rem] p-6 text-white md:p-8"
+      <div className="pattern flex h-full flex-col rounded-3xl p-5 text-white md:rounded-[2rem] md:p-8"
         style={{ background: "linear-gradient(150deg,#0a5c50,#042b27)" }}>
         <h2 className="text-xl font-extrabold">Subscribe for Updates</h2>
         <p className="bn mt-1.5 text-sm text-white/80">নতুন বয়ান ও মজলিসের খবর ইমেইলে পেতে সাবস্ক্রাইব করুন।</p>
         <div className="mt-4"><SubscribeForm compact /></div>
       </div>
-      <div className="card flex flex-col justify-center p-6 md:p-8">
+      <div className="card flex h-full flex-col justify-center p-5 md:p-8">
         <h2 className="flex items-center gap-2 text-xl font-extrabold">
           <MailQuestion style={{ color: "var(--gold)" }} /> Ask Hazrat
           <span className="bn text-base" style={{ color: "var(--gold)" }}>হযরতকে প্রশ্ন করুন</span>

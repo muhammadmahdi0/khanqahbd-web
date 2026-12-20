@@ -79,10 +79,10 @@ export function PlayerProvider({children}:{children:React.ReactNode}){
 }
 
 /* ---------------- header / drawer / bottom nav ---------------- */
-function Logo(){return <Link href="/" className="flex items-center gap-2.5" aria-label="KhanqahBD home">
-  <span className="flex h-11 items-center rounded-2xl bg-white px-1.5 py-1 shadow-sm ring-1 ring-black/5 md:h-12 md:px-2">
-    <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={120} height={48} priority className="h-9 w-auto object-contain md:h-10"/></span>
-  <span className="hidden leading-tight min-[420px]:block"><span className="block text-[15px] font-extrabold tracking-wide">KHANQAH<span style={{color:"var(--gold)"}}>BD</span></span>
+function Logo(){return <Link href="/" className="flex flex-none shrink-0 items-center gap-2.5" aria-label="KhanqahBD home">
+  <span className="flex h-11 w-11 flex-none shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 md:h-12 md:w-12">
+    <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="h-10 w-10 flex-none object-contain md:h-11 md:w-11"/></span>
+  <span className="hidden whitespace-nowrap leading-tight min-[420px]:block"><span className="block text-[15px] font-extrabold tracking-wide">KHANQAH<span style={{color:"var(--gold)"}}>BD</span></span>
   <span className="bn block text-[11px]" style={{color:"var(--muted)"}}>খানকাহ ইমদাদিয়া আশরাফিয়া আখতারিয়া</span></span></Link>}
 
 export function Header(){
@@ -100,7 +100,7 @@ export function Header(){
       <Logo/>
       <nav className="ml-2 hidden flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Main">
         {NAV.map(n=><div key={n.label} className="group relative">
-          <Link href={n.href} className="flex items-center gap-1 rounded-full px-3 py-2 text-[12.5px] font-bold tracking-wide hover:text-[var(--gold)]">
+          <Link href={n.href} className="flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-bold tracking-wide hover:text-[var(--gold)]">
             {n.label}{n.children&&<ChevronDown size={13}/>}</Link>
           {n.children&&<div className="invisible absolute left-0 top-full z-50 w-60 translate-y-1 rounded-2xl border p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
             style={{background:"var(--surface)",borderColor:"var(--border)"}}>
@@ -111,7 +111,7 @@ export function Header(){
       <form onSubmit={submit} className="ml-auto hidden items-center md:flex" role="search">
         <div className="flex items-center gap-2 rounded-full border px-3 py-2" style={{background:"var(--surface)",borderColor:"var(--border)"}}>
           <Search size={16} style={{color:"var(--muted)"}}/>
-          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search bayan…" aria-label="Search bayan" className="w-32 bg-transparent text-sm outline-none lg:w-44"/>
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search bayan…" aria-label="Search bayan" className="w-28 bg-transparent text-sm outline-none 2xl:w-44"/>
         </div>
       </form>
       <button className="icon-btn ml-auto md:ml-0" onClick={toggleTheme} aria-label={dark?"Light mode":"Dark mode"}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
