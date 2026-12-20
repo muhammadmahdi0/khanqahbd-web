@@ -20,10 +20,10 @@ export function Hero({banners=[{image:SITE.banner2}]}:{banners?:Banner[]}){
   const [i,setI]=useState(0);
   useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%slides.length),6000);return()=>clearInterval(t);},[slides.length]);
   const cur=i%slides.length;
-  return <section className="relative -mx-3 mt-0 sm:-mx-5 lg:-mx-8">
+  return <section className="relative mt-3 md:mt-5">
     <h1 className="sr-only">Hazrat Maulana Shah Abdul Matin Bin Hussain Sahib (db) — Khanqah Imdadia Ashrafia Akhtaria</h1>
     {/* banner carousel clean and whole — no text/buttons over the artwork except carousel controls */}
-    <div className="relative aspect-[2000/594] w-full overflow-hidden bg-white">
+    <div className="relative aspect-[2000/594] w-full overflow-hidden rounded-[20px] bg-white shadow-xl md:rounded-[28px]" style={{border:"1px solid var(--border)"}}>
       {slides.map((sl,n)=>{const img=<Image key={sl.src+n} src={sl.src} alt="Khanqah Imdadia Ashrafia Akhtaria banner" fill priority={n===0} sizes="1400px"
         className="object-cover transition-opacity duration-700" style={{opacity:n===cur?1:0}}/>;
         return sl.link&&n===cur

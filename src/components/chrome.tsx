@@ -98,7 +98,7 @@ export function Header(){
   {/* utility bar */}
   <div className="text-white" style={{background:"#304154"}}>
     <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] sm:px-4 md:text-[11px]">
-      <p className="truncate">Khanqah Imdadia Ashrafia Akhtaria · Dhaka</p>
+      <p className="min-w-0 truncate">Khanqah Imdadia Ashrafia Akhtaria · Dhaka</p>
       <div className="flex flex-none gap-2">
         <Link href="/ask-hazrat" className="rounded-full border border-[#e6c67c]/70 px-3 py-1 text-[#e6c67c]">Ask Hazrat</Link>
         <Link href="/#live" className="hidden rounded-full border border-white/40 px-3 py-1 min-[420px]:block">Schedule</Link>
@@ -106,7 +106,7 @@ export function Header(){
     </div>
   </div>
   {/* masthead: original logo + name calligraphy, centred */}
-  <div className="pattern" style={{background:"linear-gradient(180deg,#f5f7fa,#ffffff)"}}>
+  <div className="pattern overflow-hidden" style={{background:"linear-gradient(180deg,#f5f7fa,#ffffff)"}}>
     <div className="mx-auto flex max-w-[1400px] items-center justify-center gap-4 px-4 py-3 md:gap-8 md:py-5">
       <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="hidden h-14 w-14 flex-none object-contain sm:block md:h-[4.5rem] md:w-[4.5rem]"/>
       <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-14 w-auto min-w-0 max-w-[78%] object-contain md:max-h-[5.5rem] lg:max-w-[34%]"/>

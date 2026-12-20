@@ -33,7 +33,7 @@ export function SubscribeForm({ compact = false }: { compact?: boolean }) {
         style={compact
           ? { borderColor: "rgba(255,255,255,.3)", background: "rgba(255,255,255,.1)", color: "#fff" }
           : { borderColor: "var(--border)", background: "var(--surface)" }} />
-      <button disabled={state === "busy"} className="btn btn-gold !px-4 disabled:opacity-50">
+      <button disabled={state === "busy"} className="btn btn-gold flex-none !px-3.5 disabled:opacity-50 sm:!px-4">
         <Mail size={16} /> {state === "busy" ? "…" : "Subscribe"}
       </button>
     </div>

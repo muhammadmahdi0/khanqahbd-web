@@ -93,7 +93,7 @@ export default async function Home() {
 
     <section id="books" className="mt-10 scroll-mt-24 md:mt-14">
       <SectionHead title="Featured Books" bn="কিতাব" desc="Bangla · Urdu · English" href="/books/category/bangla-books" />
-      <div className="no-scrollbar -mx-3 flex snap-x gap-4 overflow-x-auto px-3 pb-3 sm:-mx-5 sm:px-5 lg:-mx-8 lg:px-8"
+      <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto px-1 pb-3"
         style={{ borderBottom: "2px solid var(--gold)" }}>
         {books.map((b) => <article key={b.id} className="flex w-36 flex-none snap-start flex-col sm:w-40">
           <a href={b.file ? `https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}` : undefined}
