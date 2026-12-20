@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Info, MailQuestion } from "lucide-react";
 import { getFallbackBooks, getHome, getNextMajlis, KNOWN_BANNERS, type Item } from "@/lib/api";
 import { AudioList, ClipGrid, PosterGrid, SectionHead } from "@/components/ui";
-import { ContactAppSearch, Hero, LiveAndCountdown, QuoteBanner, SafarList } from "@/components/home";
+import { ContactAppSearch, Hero, LiveAndCountdown, QuickAccess, QuoteBanner, SafarList } from "@/components/home";
 import { PopupModal, SubscribeForm } from "@/components/forms";
 
 export const revalidate = 600;
@@ -41,6 +41,7 @@ export default async function Home() {
     </div>}
     <LiveAndCountdown live={false} url="https://api.khanqahbd.com/live"
       nextMajlis={nextMajlisApi ?? home?.nextMajlis ?? null} />
+    <QuickAccess />
     <ContactAppSearch />
     <QuoteBanner doc={home?.latestLandscape ?? null} />
 
@@ -83,7 +84,7 @@ export default async function Home() {
         {books.map((b) => <article key={b.id} className="card flex w-36 flex-none snap-start flex-col overflow-hidden sm:w-40 transition hover:-translate-y-1">
           <a href={b.file ? `https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}` : undefined}
             target="_blank" rel="noreferrer" className="relative block aspect-[3/4]" aria-label={`Read ${b.title}`}
-            style={{ background: "linear-gradient(165deg,#0a5c50,#063f3a)" }}>
+            style={{ background: "linear-gradient(165deg,#1d344c,#132232)" }}>
             {b.image && <Image src={b.image} alt={`Cover of ${b.title}`} fill sizes="160px" className="object-cover" />}
           </a>
           <p className="line-clamp-2 min-h-[3.4rem] p-3 text-sm font-bold leading-snug" title={b.title}>{b.title}</p>
@@ -105,7 +106,7 @@ export default async function Home() {
 
     <section className="mt-10 grid md:mt-14 gap-4 md:grid-cols-2">
       <div className="pattern flex h-full min-h-[12rem] flex-col rounded-3xl p-5 text-white md:min-h-0 md:rounded-[2rem] md:p-8"
-        style={{ background: "linear-gradient(150deg,#0a5c50,#042b27)" }}>
+        style={{ background: "linear-gradient(140deg,#132232,#26415a)" }}>
         <h2 className="text-xl font-extrabold">Subscribe for Updates</h2>
         <p className="bn mt-1.5 text-sm text-white/80">নতুন বয়ান ও মজলিসের খবর ইমেইলে পেতে সাবস্ক্রাইব করুন।</p>
         <div className="mt-4"><SubscribeForm compact /></div>

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: { title:"KhanqahBD", description:SITE.hazrat, type:"website", images:[SITE.banner2] },
   twitter: { card:"summary_large_image", title:"KhanqahBD", description:SITE.hazrat, images:[SITE.banner2] },
 };
-export const viewport = { themeColor: "#063f3a", width:"device-width", initialScale:1, viewportFit:"cover" as const };
+export const viewport = { themeColor: "#132232", width:"device-width", initialScale:1, viewportFit:"cover" as const };
 
 export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${hind.variable} ${amiri.variable}`}>

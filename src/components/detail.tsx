@@ -17,9 +17,9 @@ export function ShareRow({title,path}:{title:string;path:string}){
   ];
   return <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Share">
     {links.map(l=>{const I=l.icon;return <a key={l.label} href={l.href} target="_blank" rel="noreferrer"
-      className="btn border border-white/35 bg-white/10 !px-3.5 !py-2 !text-xs text-white backdrop-blur hover:border-[#e3c565]">
+      className="btn border border-white/35 bg-white/10 !px-3.5 !py-2 !text-xs text-white backdrop-blur hover:border-[#e6c67c]">
       <I size={14}/> {l.label}</a>})}
-    <button className="btn border border-white/35 bg-white/10 !px-3.5 !py-2 !text-xs text-white backdrop-blur hover:border-[#e3c565]"
+    <button className="btn border border-white/35 bg-white/10 !px-3.5 !py-2 !text-xs text-white backdrop-blur hover:border-[#e6c67c]"
       onClick={async()=>{try{await navigator.clipboard.writeText(url);setCopied(true);setTimeout(()=>setCopied(false),1600);}catch{}}}>
       {copied?<Check size={14}/>:<Link2 size={14}/>} {copied?"Copied":"Copy Link"}</button>
   </div>;
@@ -31,8 +31,8 @@ export function AudioDetail({item,backHref,backLabel,sharePath}:{item:Item;backH
     .filter(r=>r[2]) as [typeof Eye,string,string][];
   return <div className="mx-auto max-w-3xl pt-4">
     <Link href={backHref} className="text-sm font-bold hover:text-[var(--gold)]">← {backLabel}</Link>
-    <div className="pattern mt-4 rounded-3xl p-5 text-white md:rounded-[2rem] md:p-10" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)"}}>
-      <p className="ar text-center text-xl" style={{color:"#e3c565"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <div className="pattern mt-4 rounded-3xl p-5 text-white md:rounded-[2rem] md:p-10" style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
+      <p className="ar text-center text-xl" style={{color:"#e6c67c"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <h1 className="mt-3 text-center text-[21px] font-extrabold leading-snug md:text-3xl">{item.title}</h1>
       <p className="mt-2 text-center text-sm text-white/75">{SITE.hazrat}</p>
       <div className="mt-7 flex items-center justify-center gap-4">

@@ -20,7 +20,7 @@ export function PlayButton({item,queue,size=44}:{item:Item;queue?:Item[];size?:n
   return <button aria-label={`${active&&playing?"Pause":"Play"} ${item.title}`} disabled={!item.file}
     onClick={()=>play(item,queue)} style={{width:size,height:size}}
     className="flex flex-none items-center justify-center rounded-full text-white shadow-md transition hover:scale-105 disabled:opacity-40"
-    ><span className="flex h-full w-full items-center justify-center rounded-full" style={{background:"linear-gradient(150deg,#0a5c50,#063f3a)",border:"1.5px solid #c9a227"}}>
+    ><span className="flex h-full w-full items-center justify-center rounded-full" style={{background:"#132232",border:"1.5px solid #c39a3f"}}>
     {active&&playing?<Pause size={size*0.42}/>:<Play size={size*0.42} className="ml-0.5"/>}</span></button>;
 }
 const meta=(i:Item)=>[i.date&&{icon:CalendarDays,v:String(i.date).slice(0,10)},i.size&&{icon:HardDrive,v:i.size},
@@ -31,10 +31,10 @@ export function AudioList({items,detailBase="/bayan"}:{items:Item[];detailBase?:
   return <div className="card overflow-hidden">
     <div className="hidden grid-cols-[3.5rem_1fr_7rem_6rem_8rem] gap-3 border-b px-5 py-3 text-[11px] font-extrabold uppercase tracking-widest md:grid"
       style={{borderColor:"var(--border)",color:"var(--muted)",background:"var(--surface2)"}}>
-      <span>ID</span><span>Title</span><span>Date</span><span>Size</span><span className="text-right">Listen</span></div>
+      <span>No.</span><span>Title</span><span>Date</span><span>Size</span><span className="text-right">Listen</span></div>
     <ul>{items.map((i,n)=><li key={i.id+n} className="flex items-center gap-2.5 border-b px-3 py-3 sm:gap-3 sm:px-4 last:border-0 hover:bg-[var(--surface2)]/60 md:grid md:grid-cols-[3.5rem_1fr_7rem_6rem_8rem] md:px-5"
       style={{borderColor:"var(--border)"}}>
-      <span className="hidden text-sm font-bold md:block" style={{color:"var(--gold)"}}>{i.id}</span>
+      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[11px] font-extrabold" style={{background:"var(--surface2)",color:"var(--gold-dark)",border:"1px solid var(--border)"}}>{String(n+1).padStart(2,"0")}</span>
       <div className="min-w-0 flex-1">
         <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 min-h-[2.7em] font-semibold leading-snug hover:text-[var(--teal)] md:min-h-0 md:truncate" title={i.title}>{i.title}
           {i.isNew&&<span className="ml-2 rounded-full px-2 py-0.5 align-middle text-[10px] font-extrabold uppercase tracking-widest text-white" style={{background:"#b91c1c"}}>New</span>}</Link>
@@ -74,30 +74,34 @@ export function Pagination({page,lastPage,base,query="",alwaysPage=false,queryPa
   </nav>;
 }
 export function SectionHead({title,bn,desc,href}:{title:string;bn?:string;desc?:string;href?:string}){
-  return <div className="mb-4 flex flex-wrap items-end justify-between gap-2 md:mb-5 md:gap-3">
-    <div><div className="mb-1.5 h-1 w-12 rounded-full" style={{background:"linear-gradient(90deg,#c9a227,#e3c565)"}}/>
-      <h2 className="text-[21px] font-extrabold tracking-tight md:text-3xl">{title}{bn&&<span className="bn ml-2 text-base font-semibold md:ml-3 md:text-lg" style={{color:"var(--gold)"}}>{bn}</span>}</h2>
+  return <div className="mb-5 flex items-stretch justify-between gap-3 md:mb-7">
+    <div className="flex gap-3 md:gap-4">
+      <span className="w-[3px] flex-none rounded-full" style={{background:"linear-gradient(180deg,#c39a3f,#e6c67c)"}} aria-hidden/>
+      <div>{bn&&<p className="bn eyebrow !tracking-[.22em]">{bn}</p>}
+      <h2 className="mt-1 text-[24px] font-extrabold leading-tight tracking-tight md:text-4xl">{title}</h2>
       {desc&&<p className="mt-1 text-sm" style={{color:"var(--muted)"}}>{desc}</p>}</div>
-    {href&&<Link href={href} className="btn btn-ghost !py-2 text-xs uppercase tracking-widest">View More <ChevronRight size={14}/></Link>}
+    </div>
+    {href&&<Link href={href} className="flex flex-none items-center gap-1 self-start pt-1 text-xs font-extrabold uppercase tracking-widest hover:text-[var(--gold-dark)]" style={{color:"var(--gold-dark)"}}>View all <ChevronRight size={14}/></Link>}
   </div>;
 }
 export function PageHead({title,bn,desc}:{title:string;bn?:string;desc?:string}){
-  return <div className="pattern mb-6 overflow-hidden rounded-3xl px-5 py-8 text-center text-white md:mb-8 md:rounded-[2rem] md:px-6 md:py-14"
-    style={{background:"linear-gradient(150deg,#0a5c50,#063f3a 65%)"}}>
-    <p className="ar text-xl" style={{color:"#e3c565"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <h1 className="mt-2 text-2xl font-extrabold leading-tight md:text-4xl">{title}</h1>
-    {bn&&<p className="bn mt-2 text-lg" style={{color:"#e3c565"}}>{bn}</p>}
+  return <div className="pattern mb-6 overflow-hidden rounded-3xl px-5 py-9 text-center text-white md:mb-8 md:rounded-[2rem] md:px-6 md:py-14"
+    style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
+    <p className="ar text-xl" style={{color:"#e6c67c"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p className="eyebrow mt-2 !text-[#e6c67c]">KhanqahBD</p>
+    <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">{title}</h1>
+    {bn&&<p className="bn mt-2 text-lg" style={{color:"#e6c67c"}}>{bn}</p>}
     {desc&&<p className="mx-auto mt-2 max-w-xl text-sm text-white/80">{desc}</p>}
   </div>;
 }
 export function ClipGrid({items}:{items:Item[]}){
   return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
     {items.map(i=><Link key={i.id} href={`/clip/${i.id}`} className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
-      <div className="relative aspect-[4/5] flex-none" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)"}}>
+      <div className="relative aspect-[4/5] flex-none" style={{background:"linear-gradient(160deg,#1d344c,#132232)"}}>
         {i.image&&<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,240px" className="object-cover"/>}
         {i.duration&&<span className="absolute bottom-2 right-2 rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-bold text-white">{i.duration}</span>}
         <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition group-hover:scale-110"
-          style={{background:"rgba(6,63,58,.75)",border:"1.5px solid #e3c565"}}><Play size={24} className="ml-1"/></span></span>
+          style={{background:"rgba(6,63,58,.75)",border:"1.5px solid #e6c67c"}}><Play size={24} className="ml-1"/></span></span>
       </div>
       <div className="flex flex-1 flex-col p-3"><p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">{i.title}</p>
         <p className="mt-auto min-h-4 pt-1 text-xs" style={{color:"var(--muted)"}}>{[i.date?.slice(0,10),i.size,i.views&&`${i.views} views`].filter(Boolean).join(" · ")||"\u00a0"}</p></div>
@@ -112,10 +116,10 @@ export function PosterGrid({items}:{items:Item[]}){
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {posters.map(i=><div key={i.id} className="card group flex h-full flex-col overflow-hidden">
         <button className="relative block aspect-[3/4] w-full flex-none" onClick={()=>setSel(i)} aria-label={`View poster ${i.title}`}
-          style={{background:"linear-gradient(165deg,#0a5c50,#063f3a)"}}>
+          style={{background:"linear-gradient(165deg,#1d344c,#132232)"}}>
           {i.image?<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,300px" className="object-cover"/>
           :<span className="pattern flex h-full flex-col items-center justify-center gap-2 p-4 text-center text-white">
-            <span className="ar text-2xl" style={{color:"#e3c565"}}>ملفوظات</span><span className="font-bold">{i.title}</span></span>}
+            <span className="ar text-2xl" style={{color:"#e6c67c"}}>ملفوظات</span><span className="font-bold">{i.title}</span></span>}
         </button>
         <div className="mt-auto flex items-center justify-between gap-2 p-3">
           <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">{i.title}</p>
@@ -138,8 +142,8 @@ export function PosterGrid({items}:{items:Item[]}){
         <div className="mb-3 flex items-center justify-between gap-3"><h3 className="font-bold">{sel.title}</h3>
           <button className="icon-btn" onClick={()=>setSel(null)} aria-label="Close"><X size={17}/></button></div>
         {sel.image?<div className="relative aspect-[3/4] w-full"><Image src={sel.image} alt={sel.title} fill sizes="640px" className="rounded-2xl object-contain"/></div>
-        :<div className="pattern flex aspect-[3/4] flex-col items-center justify-center rounded-2xl text-white" style={{background:"linear-gradient(165deg,#0a5c50,#063f3a)"}}>
-          <span className="ar text-4xl" style={{color:"#e3c565"}}>ملفوظات</span><span className="mt-2 text-xl font-bold">{sel.title}</span></div>}
+        :<div className="pattern flex aspect-[3/4] flex-col items-center justify-center rounded-2xl text-white" style={{background:"linear-gradient(165deg,#1d344c,#132232)"}}>
+          <span className="ar text-4xl" style={{color:"#e6c67c"}}>ملفوظات</span><span className="mt-2 text-xl font-bold">{sel.title}</span></div>}
         {(sel.file||sel.image)&&<a className="btn btn-gold mt-4 w-full justify-center" href={sel.file||sel.image} download><Download size={16}/> Download Poster</a>}
       </div></div>}
   </>;
@@ -148,7 +152,7 @@ export function BookGrid({items}:{items:Item[]}){
   return <div className="grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
     {items.map(b=><article key={b.id} className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
       <a href={b.file?`https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}`:undefined} target="_blank" rel="noreferrer" className="relative block aspect-[3/4] flex-none" aria-label={`Read ${b.title}`}
-        style={{background:"linear-gradient(165deg,#0a5c50,#063f3a)"}}>
+        style={{background:"linear-gradient(165deg,#1d344c,#132232)"}}>
         {b.image?<Image src={b.image} alt={`Cover of ${b.title}`} fill sizes="(max-width:640px)50vw,200px" className="object-cover"/>
         :<span className="pattern flex h-full items-center justify-center p-4 text-center font-bold text-white">{b.title}</span>}
       </a>

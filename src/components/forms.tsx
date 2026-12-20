@@ -38,7 +38,7 @@ export function SubscribeForm({ compact = false }: { compact?: boolean }) {
       </button>
     </div>
     {msg && <p role={state === "err" ? "alert" : "status"} className="mt-2 flex items-center gap-1.5 text-sm font-semibold"
-      style={{ color: state === "err" ? "#dc2626" : compact ? "#e3c565" : "var(--teal)" }}>
+      style={{ color: state === "err" ? "#dc2626" : compact ? "#e6c67c" : "var(--teal)" }}>
       {state === "ok" && <CheckCircle2 size={15} />}{msg}</p>}
   </form>;
 }
