@@ -109,9 +109,9 @@ export function Header(){
   <div className="pattern" style={{background:"linear-gradient(180deg,#f5f7fa,#ffffff)"}}>
     <div className="mx-auto flex max-w-[1400px] items-center justify-center gap-4 px-4 py-3 md:gap-8 md:py-5">
       <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="hidden h-14 w-14 flex-none object-contain sm:block md:h-[4.5rem] md:w-[4.5rem]"/>
-      <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-14 w-auto max-w-[86%] object-contain md:max-h-[5.5rem] md:max-w-[36%]"/>
+      <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-14 w-auto min-w-0 max-w-[78%] object-contain md:max-h-[5.5rem] lg:max-w-[34%]"/>
       <Image src={SITE.khalifa} alt="Khalifa Mujaaz-e-bayt" width={160} height={110} className="hidden h-auto max-h-[5.5rem] w-auto object-contain lg:block"/>
-      <Image src={SITE.walaName} alt="Hazrat Maulana Shah Hakeem Muhammad Akhtar Saheb" width={640} height={110} className="hidden h-auto max-h-[5.5rem] w-auto max-w-[36%] object-contain md:block"/>
+      <Image src={SITE.walaName} alt="Hazrat Maulana Shah Hakeem Muhammad Akhtar Saheb" width={640} height={110} className="hidden h-auto max-h-[5.5rem] w-auto min-w-0 max-w-[34%] object-contain lg:block"/>
     </div>
   </div>
   <header className="sticky top-0 z-40 shadow-lg" style={{background:"#132232"}}>

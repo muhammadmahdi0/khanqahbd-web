@@ -249,7 +249,7 @@ export function SearchBand(){
 export function ExploreStrip(){
   const links=[["Bayanaat & Majalis","#bayanaat"],["Latest Clips","#clips"],["Featured Books","#books"],
     ["Safar & Series","#safar"],["Posters","#posters"],["Take KhanqahBD With You","#app"]];
-  return <nav aria-label="Explore this page" className="card mt-4 flex gap-1 overflow-x-auto p-2">
+  return <nav aria-label="Explore this page" className="card no-scrollbar mt-4 flex gap-1 overflow-x-auto p-2">
     {links.map(([label,href])=><a key={href} href={href}
       className="flex-none rounded-full px-4 py-2.5 text-sm font-semibold transition hover:bg-[var(--surface2)]" style={{color:"var(--muted)"}}>{label}</a>)}
   </nav>;

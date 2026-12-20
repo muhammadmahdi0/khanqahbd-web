@@ -117,7 +117,7 @@ export function PosterGrid({items}:{items:Item[]}){
       {posters.map(i=><div key={i.id} className="card group flex h-full flex-col overflow-hidden">
         <button className="relative block aspect-[3/4] w-full flex-none" onClick={()=>setSel(i)} aria-label={`View poster ${i.title}`}
           style={{background:"linear-gradient(165deg,#1d344c,#132232)"}}>
-          {i.image?<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,300px" className="object-cover"/>
+          {i.image?<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,300px" className="bg-white object-contain"/>
           :<span className="pattern flex h-full flex-col items-center justify-center gap-2 p-4 text-center text-white">
             <span className="ar text-2xl" style={{color:"#e6c67c"}}>ملفوظات</span><span className="font-bold">{i.title}</span></span>}
         </button>
@@ -182,7 +182,7 @@ export function NumberedCard({title,bn,desc,href,items,detailBase="/bayan"}:
         <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-[11px] font-extrabold" style={{background:"var(--surface2)",color:"var(--gold-dark)"}}>{String(n+1).padStart(2,"0")}</span>
         <div className="min-w-0 flex-1">
           <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-snug hover:text-[var(--teal)]" title={i.title}>{i.title}</Link>
-          {i.date&&<p className="mt-0.5 text-[11px] font-bold uppercase tracking-widest" style={{color:"var(--gold-dark)"}}>{String(i.date).slice(0,10)}</p>}
+          {i.date&&<p className="mt-0.5 whitespace-nowrap text-[11px] font-bold uppercase tracking-wider" style={{color:"var(--gold-dark)"}}>{String(i.date).slice(0,12)}</p>}
         </div>
         <PlayButton item={i} queue={items} size={40}/>
       </li>)}
