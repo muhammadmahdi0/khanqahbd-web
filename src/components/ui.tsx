@@ -20,7 +20,7 @@ export function PlayButton({item,queue,size=44}:{item:Item;queue?:Item[];size?:n
   return <button aria-label={`${active&&playing?"Pause":"Play"} ${item.title}`} disabled={!item.file}
     onClick={()=>play(item,queue)} style={{width:size,height:size}}
     className="flex flex-none items-center justify-center rounded-full text-white shadow-md transition hover:scale-105 disabled:opacity-40"
-    ><span className="flex h-full w-full items-center justify-center rounded-full" style={{background:"#132232",border:"1.5px solid #c39a3f"}}>
+    ><span className="flex h-full w-full items-center justify-center rounded-full" style={{background:"#1d344c",border:"1.5px solid #e6c67c"}}>
     {active&&playing?<Pause size={size*0.42}/>:<Play size={size*0.42} className="ml-0.5"/>}</span></button>;
 }
 const meta=(i:Item)=>[i.date&&{icon:CalendarDays,v:String(i.date).slice(0,10)},i.size&&{icon:HardDrive,v:i.size},
@@ -34,7 +34,7 @@ export function AudioList({items,detailBase="/bayan"}:{items:Item[];detailBase?:
       <span>No.</span><span>Title</span><span>Date</span><span>Size</span><span className="text-right">Listen</span></div>
     <ul>{items.map((i,n)=><li key={i.id+n} className="flex items-center gap-2.5 border-b px-3 py-3 sm:gap-3 sm:px-4 last:border-0 hover:bg-[var(--surface2)]/60 md:grid md:grid-cols-[3.5rem_1fr_7rem_6rem_8rem] md:px-5"
       style={{borderColor:"var(--border)"}}>
-      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[11px] font-extrabold" style={{background:"var(--surface2)",color:"var(--gold-dark)",border:"1px solid var(--border)"}}>{String(n+1).padStart(2,"0")}</span>
+      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-[11px] font-extrabold" style={{background:"var(--brand-soft)",color:"var(--teal)"}}>{String(n+1).padStart(2,"0")}</span>
       <div className="min-w-0 flex-1">
         <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 min-h-[2.7em] font-semibold leading-snug hover:text-[var(--teal)] md:min-h-0 md:truncate" title={i.title}>{i.title}
           {i.isNew&&<span className="ml-2 rounded-full px-2 py-0.5 align-middle text-[10px] font-extrabold uppercase tracking-widest text-white" style={{background:"#b91c1c"}}>New</span>}</Link>
@@ -74,22 +74,19 @@ export function Pagination({page,lastPage,base,query="",alwaysPage=false,queryPa
   </nav>;
 }
 export function SectionHead({title,bn,desc,href}:{title:string;bn?:string;desc?:string;href?:string}){
-  return <div className="mb-5 flex items-stretch justify-between gap-3 md:mb-7">
-    <div className="flex gap-3 md:gap-4">
-      <span className="w-[3px] flex-none rounded-full" style={{background:"linear-gradient(180deg,#c39a3f,#e6c67c)"}} aria-hidden/>
-      <div>{bn&&<p className="bn eyebrow !tracking-[.22em]">{bn}</p>}
-      <h2 className="mt-1 text-[22px] font-extrabold leading-tight tracking-tight md:text-[32px]">{title}</h2>
+  return <div className="mb-5 flex items-end justify-between gap-3 md:mb-6">
+    <div>{bn&&<p className="bn text-[13px] font-semibold" style={{color:"var(--teal)"}}>{bn}</p>}
+      <h2 className="mt-0.5 text-[22px] font-bold leading-tight tracking-tight md:text-[28px]">{title}</h2>
       {desc&&<p className="mt-1 text-sm" style={{color:"var(--muted)"}}>{desc}</p>}</div>
-    </div>
-    {href&&<Link href={href} className="flex flex-none items-center gap-1 self-start pt-1 text-xs font-extrabold uppercase tracking-widest hover:text-[var(--gold-dark)]" style={{color:"var(--gold-dark)"}}>View all <ChevronRight size={14}/></Link>}
+    {href&&<Link href={href} className="btn btn-ghost flex-none !px-3.5 !py-2 text-[13px] font-semibold">View More <ChevronRight size={14}/></Link>}
   </div>;
 }
 export function PageHead({title,bn,desc}:{title:string;bn?:string;desc?:string}){
-  return <div className="pattern mb-6 overflow-hidden rounded-3xl px-5 py-8 text-center text-white md:mb-8 md:rounded-[2rem] md:px-6 md:py-11"
-    style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
+  return <div className="pattern mb-6 overflow-hidden rounded-[28px] px-5 py-8 text-center text-white md:mb-8 md:rounded-[36px] md:px-6 md:py-11"
+    style={{background:"linear-gradient(140deg,#26415a,#1d344c 55%,#040c16)"}}>
     <p className="ar text-xl" style={{color:"#e6c67c"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <p className="eyebrow mt-2 !text-[#e6c67c]">KhanqahBD</p>
-    <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight md:text-[44px]">{title}</h1>
+    
+    <h1 className="mt-2 text-[28px] font-bold leading-tight tracking-tight md:text-[40px]">{title}</h1>
     {bn&&<p className="bn mt-2 text-lg" style={{color:"#e6c67c"}}>{bn}</p>}
     {desc&&<p className="mx-auto mt-2 max-w-xl text-sm text-white/80">{desc}</p>}
   </div>;

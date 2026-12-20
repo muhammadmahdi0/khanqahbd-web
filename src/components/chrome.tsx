@@ -48,8 +48,8 @@ export function PlayerProvider({children}:{children:React.ReactNode}){
       onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
       onLoadedMetadata={e=>setDur(e.currentTarget.duration)}
       onEnded={()=>step(1)} />
-    {current&&<div className="fixed inset-x-2 bottom-[calc(4.9rem+env(safe-area-inset-bottom))] md:bottom-4 z-50 mx-auto max-w-3xl rounded-3xl border p-2.5 shadow-2xl backdrop-blur sm:p-3"
-      style={{background:"rgba(19,34,50,.97)",borderColor:"#c39a3f",color:"#f2f5f8"}} role="region" aria-label="Audio player">
+    {current&&<div className="fixed inset-x-2 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] md:bottom-4 z-50 mx-auto max-w-3xl rounded-3xl border p-2.5 shadow-2xl backdrop-blur sm:p-3"
+      style={{background:"rgba(47,85,70,.97)",borderColor:"#e6c67c",color:"#f2f7f1"}} role="region" aria-label="Audio player">
       <div className="flex items-center gap-3">
         <button aria-label={playing?"Pause":"Play"} onClick={toggle} className="flex h-12 w-12 flex-none items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#c39a3f,#e6c67c)",color:"#132232"}}>
           {playing?<Pause size={22}/>:<Play size={22} className="ml-0.5"/>}</button>
@@ -80,10 +80,10 @@ export function PlayerProvider({children}:{children:React.ReactNode}){
 
 /* ---------------- header / drawer / bottom nav ---------------- */
 function Logo(){return <Link href="/" className="flex flex-none shrink-0 items-center gap-2.5" aria-label="KhanqahBD home">
-  <span className="flex h-11 w-11 flex-none shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 md:h-12 md:w-12">
-    <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="h-10 w-10 flex-none object-contain md:h-11 md:w-11"/></span>
-  <span className="hidden whitespace-nowrap leading-tight min-[420px]:block"><span className="block text-[15px] font-extrabold tracking-wide text-white">KHANQAH<span style={{color:"#e6c67c"}}>BD</span></span>
-  <span className="bn block text-[11px] text-white/60">খানকাহ ইমদাদিয়া আশরাফিয়া আখতারিয়া</span></span></Link>}
+  <span className="flex h-10 w-10 flex-none shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-black/5">
+    <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="h-9 w-9 flex-none object-contain"/></span>
+  <span className="hidden whitespace-nowrap leading-tight min-[420px]:block"><span className="block text-xl font-bold tracking-tight">KHANQAH<span style={{color:"var(--gold)"}}>BD</span></span>
+  <span className="bn block text-[11px]" style={{color:"var(--muted)"}}>খানকাহ ইমদাদিয়া আশরাফিয়া আখতারিয়া</span></span></Link>}
 
 export function Header(){
   const [open,setOpen]=useState(false); const [q,setQ]=useState(""); const router=useRouter(); const path=usePathname();
@@ -95,31 +95,12 @@ export function Header(){
   const toggleTheme=()=>{const d=!dark;setDark(d);document.documentElement.classList.toggle("dark",d);try{localStorage.setItem("khanqah-theme",d?"dark":"light")}catch{}};
   const submit=(e:React.FormEvent)=>{e.preventDefault();if(q.trim())router.push(`/search?q=${encodeURIComponent(q.trim())}`);};
   return <>
-  {/* utility bar */}
-  <div className="text-white" style={{background:"#304154"}}>
-    <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] sm:px-4 md:text-[11px]">
-      <p className="truncate">Khanqah Imdadia Ashrafia Akhtaria · Dhaka</p>
-      <div className="flex flex-none gap-2">
-        <Link href="/ask-hazrat" className="rounded-full border border-[#e6c67c]/70 px-3 py-1 text-[#e6c67c]">Ask Hazrat</Link>
-        <Link href="/#live" className="hidden rounded-full border border-white/40 px-3 py-1 min-[420px]:block">Schedule</Link>
-      </div>
-    </div>
-  </div>
-  {/* masthead: original logo + name calligraphy, centred */}
-  <div className="pattern" style={{background:"linear-gradient(180deg,#f5f7fa,#ffffff)"}}>
-    <div className="mx-auto flex max-w-[1400px] items-center justify-center gap-4 px-4 py-3 md:gap-8 md:py-5">
-      <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="hidden h-14 w-14 flex-none object-contain sm:block md:h-[4.5rem] md:w-[4.5rem]"/>
-      <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-14 w-auto max-w-[86%] object-contain md:max-h-[5.5rem] md:max-w-[36%]"/>
-      <Image src={SITE.khalifa} alt="Khalifa Mujaaz-e-bayt" width={160} height={110} className="hidden h-auto max-h-[5.5rem] w-auto object-contain lg:block"/>
-      <Image src={SITE.walaName} alt="Hazrat Maulana Shah Hakeem Muhammad Akhtar Saheb" width={640} height={110} className="hidden h-auto max-h-[5.5rem] w-auto max-w-[36%] object-contain md:block"/>
-    </div>
-  </div>
-  <header className="sticky top-0 z-40 shadow-lg" style={{background:"#132232"}}>
-    <div className="mx-auto flex max-w-[1400px] items-center gap-2 px-3 py-2 sm:px-4 md:gap-3 md:py-2.5">
+  <header className="nav-blur sticky top-0 z-40 border-b" style={{borderColor:"var(--border)"}}>
+    <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8">
       <Logo/>
       <nav className="ml-2 hidden flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Main">
         {NAV.map(n=><div key={n.label} className="group relative">
-          <Link href={n.href} className="flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-bold tracking-wide text-white/90 hover:text-[#e6c67c]">
+          <Link href={n.href} className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium hover:bg-[var(--surface2)]" style={{color:"var(--muted)"}}>
             {n.label}{n.children&&<ChevronDown size={13}/>}</Link>
           {n.children&&<div className="invisible absolute left-0 top-full z-50 w-60 translate-y-1 rounded-2xl border p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
             style={{background:"var(--surface)",borderColor:"var(--border)"}}>
@@ -128,33 +109,33 @@ export function Header(){
         </div>)}
       </nav>
       <form onSubmit={submit} className="ml-auto hidden items-center md:flex" role="search">
-        <div className="flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-white">
-          <Search size={16} className="text-white/60"/>
-          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search bayan…" aria-label="Search bayan" className="w-28 bg-transparent text-sm text-white outline-none placeholder:text-white/50 2xl:w-44"/>
+        <div className="flex items-center gap-2 rounded-full border px-3 py-2" style={{background:"var(--surface)",borderColor:"var(--border)"}}>
+          <Search size={16} style={{color:"var(--muted)"}}/>
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search bayan…" aria-label="Search bayan" className="w-28 bg-transparent text-sm outline-none 2xl:w-40"/>
         </div>
       </form>
-      <Link href="/#live" className="ml-auto hidden items-center gap-2 rounded-full border border-green-400/60 px-3.5 py-2 text-xs font-extrabold uppercase tracking-widest text-green-300 min-[520px]:flex md:ml-0"><span className="live-dot h-2 w-2 rounded-full bg-green-400"/> Live</Link>
-      <button className="icon-btn !border-white/25 !bg-white/10 !text-white" onClick={toggleTheme} aria-label={dark?"Light mode":"Dark mode"}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
-      <button className="icon-btn !border-white/25 !bg-white/10 !text-white xl:hidden" onClick={()=>setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
+      <Link href="/#live" className="ml-auto hidden items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold min-[520px]:flex md:ml-0" style={{background:"var(--brand-soft)",color:"var(--teal)"}}><span className="live-dot h-2 w-2 rounded-full" style={{background:"#e5484d"}}/> Live</Link>
+      <button className="icon-btn !rounded-lg !border-0 !bg-transparent" onClick={toggleTheme} aria-label={dark?"Light mode":"Dark mode"}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
+      <button className="icon-btn !rounded-lg !border-0 !bg-transparent xl:hidden" onClick={()=>setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
-    {open&&<div className="max-h-[78vh] overflow-y-auto border-t border-white/10 px-4 py-3 text-white xl:hidden" style={{background:"#132232"}}>
-      <form onSubmit={submit} className="mb-3 flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-2.5 md:hidden" role="search">
-        <Search size={16}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search bayan…" aria-label="Search bayan" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/50"/>
+    {open&&<div className="max-h-[78vh] overflow-y-auto border-t px-4 py-3 xl:hidden" style={{borderColor:"var(--border)",background:"var(--surface)"}}>
+      <form onSubmit={submit} className="mb-3 flex items-center gap-2 rounded-full border px-3 py-2.5 md:hidden" style={{borderColor:"var(--border)"}} role="search">
+        <Search size={16}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search bayan…" aria-label="Search bayan" className="w-full bg-transparent text-sm outline-none"/>
       </form>
-      {NAV.map(n=><div key={n.label} className="border-b border-white/10 py-1 last:border-0">
+      {NAV.map(n=><div key={n.label} className="border-b py-1 last:border-0" style={{borderColor:"var(--border)"}}>
         <Link href={n.href} className="block px-2 py-2 text-sm font-extrabold tracking-wide">{n.label}</Link>
         {n.children&&<div className="flex flex-wrap gap-1.5 px-2 pb-2">{n.children.map(c=>
-          <Link key={c.href+c.label} href={c.href} className="rounded-full border border-white/25 px-3 py-1.5 text-xs text-white/85">{c.label}</Link>)}</div>}
+          <Link key={c.href+c.label} href={c.href} className="rounded-full border px-3 py-1.5 text-xs" style={{borderColor:"var(--border)",color:"var(--muted)"}}>{c.label}</Link>)}</div>}
       </div>)}
     </div>}
   </header>
-  <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 shadow-2xl md:hidden" style={{background:"#132232"}} aria-label="Mobile">
-    <div className="grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
+  <nav className="liquid-glass fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-40 rounded-full md:hidden" aria-label="Mobile">
+    <div className="grid grid-cols-5 px-1">
       {[{label:"Home",href:"/",icon:Home},{label:"Bayan",href:"/bayanaat/waiz/maulana-shah-abdul-mateen-sahib",icon:Headphones},
         {label:"Live",href:"/#live",icon:Radio},{label:"Kobita",href:"/ashaars",icon:BookOpen},{label:"Books",href:"/books/category/bangla-books",icon:BookOpen}]
         .map((n,i)=>{const Icon=n.icon;const active=n.href==="/"?path==="/":path.startsWith(n.href.split("#")[0])&&n.href!=="/#live";return <Link key={n.label} href={n.href}
-          className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold" style={{color:active?"#e6c67c":"rgba(255,255,255,.65)"}}>
-          <span className={i===2?"arch flex h-9 w-9 items-center justify-center text-white":""} style={i===2?{background:"linear-gradient(160deg,#1d344c,#132232)",border:"1.5px solid #22c55e"}:{}}><Icon size={i===2?17:20}/></span>{n.label}</Link>})}
+          className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold" style={{color:active?"var(--teal)":"var(--muted)"}}>
+          <span className={i===2?"arch flex h-9 w-9 items-center justify-center text-white":""} style={i===2?{background:"linear-gradient(160deg,#26415a,#132232)",border:"1.5px solid #e6c67c"}:{}}><Icon size={i===2?17:20}/></span>{n.label}</Link>})}
     </div>
   </nav>
   </>;

@@ -22,7 +22,7 @@ export function Hero({banners=[{image:SITE.banner2}]}:{banners?:Banner[]}){
   const s=slides[i%slides.length];
   return <section className="mt-3 md:mt-4">
     {/* banner shown clean and whole — no text, gradient or buttons over it */}
-    <div className="relative -mx-3 aspect-[2000/594] overflow-hidden bg-white shadow-xl sm:mx-0 sm:rounded-[2rem]" style={{border:"1px solid var(--gold)"}}>
+    <div className="relative -mx-4 aspect-[2000/594] overflow-hidden bg-white sm:-mx-6 lg:mx-0 lg:mt-5 lg:rounded-[36px]" style={{border:"1px solid var(--border)"}}>
       {slides.map((sl,n)=>{const img=<Image key={sl.src+n} src={sl.src} alt="Khanqah Imdadia Ashrafia Akhtaria banner" fill priority={n===0} sizes="1280px"
         className="object-cover transition-opacity duration-700" style={{opacity:n===i%slides.length?1:0}}/>;
         return sl.link&&n===i%slides.length
@@ -33,9 +33,14 @@ export function Hero({banners=[{image:SITE.banner2}]}:{banners?:Banner[]}){
       {slides.map((x,n)=><button key={x.src+n} role="tab" aria-selected={n===i} aria-label={`Banner ${n+1}`} onClick={()=>setI(n)}
         className="h-2 rounded-full transition-all" style={{width:n===i?32:10,background:n===i?"var(--gold)":"var(--border)"}}/>)}
     </div>
-    <div className="card pattern relative mt-3 overflow-hidden px-5 py-6 text-center md:mt-5 md:px-10 md:py-9">
+    <div className="relative mt-2 overflow-hidden px-2 py-6 text-center md:mt-4 md:px-10 md:py-8">
+      <div className="mb-4 flex items-center justify-center gap-4 md:gap-8">
+        <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} className="hidden h-14 w-14 flex-none object-contain sm:block"/>
+        <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} className="h-auto max-h-14 w-auto max-w-[86%] object-contain md:max-h-20 md:max-w-[40%]"/>
+        <Image src={SITE.walaName} alt="Hazrat Maulana Shah Hakeem Muhammad Akhtar Saheb" width={640} height={110} className="hidden h-auto max-h-20 w-auto max-w-[40%] object-contain md:block"/>
+      </div>
       <p className="ar text-xl md:text-2xl" style={{color:"var(--gold-dark)"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <p className="eyebrow mt-3">{s.tag}</p>
+      <p className="mt-3 flex items-center justify-center gap-3 text-[13px] font-medium sm:text-[15px]" style={{color:"var(--muted)"}}><span className="hidden h-px w-16 sm:block" style={{background:"var(--gold)"}}/>{s.tag}<span className="hidden h-px w-16 sm:block" style={{background:"var(--gold)"}}/></p>
       <h1 className="mx-auto mt-2 max-w-3xl text-[25px] font-extrabold leading-[1.15] tracking-tight md:text-[42px]">
         Hazrat Maulana Shah <span className="gold-grad">Abdul Matin</span> Bin Hussain Sahib <span className="text-xl align-middle md:text-2xl">(db)</span></h1>
       <p className="mt-3 flex flex-wrap justify-center gap-2">{SITE.titles.map(t=>
@@ -111,11 +116,11 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
   const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;
   const isCurrent=current?.category==="live";
   return <section id="live" className="mt-5 grid gap-3 scroll-mt-24 md:mt-6 md:gap-4 lg:grid-cols-5">
-    <div className="pattern flex min-h-[13.5rem] flex-col rounded-3xl p-5 text-white md:min-h-0 md:rounded-[2rem] md:p-6 lg:col-span-3" style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
+    <div className="pattern flex min-h-[13.5rem] flex-col rounded-3xl p-5 text-white md:min-h-0 md:rounded-[2rem] md:p-6 lg:col-span-3" style={{background:"linear-gradient(140deg,#26415a,#1d344c 55%,#040c16)"}}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-xl font-extrabold"><Radio style={{color:"#e6c67c"}}/> Live Broadcasting</h2>
         <span className="flex items-center gap-2 rounded-full px-3 py-1 text-xs font-extrabold tracking-widest"
-          style={{background:live?"rgba(34,197,94,.18)":"rgba(255,255,255,.12)",color:live?"#4ade80":"#fff",border:live?"1px solid rgba(74,222,128,.6)":"1px solid rgba(255,255,255,.2)"}}>
+          style={{background:live?"rgba(229,72,77,.2)":"rgba(255,255,255,.14)",color:"#fff",border:"1px solid rgba(255,255,255,.25)"}}>
           <span className={`h-2 w-2 rounded-full bg-white ${live?"live-dot":"opacity-50"}`}/>{live?"ON AIR":"OFFAIR"}</span>
       </div>
       <p className="bn mb-5 mt-2 text-white/80">{live?"সরাসরি মজলিস চলছে — এখনই শুনুন।":"এই মুহূর্তে সরাসরি সম্প্রচার বন্ধ আছে। পরবর্তী মজলিসে আবার শুনতে পারবেন, ইনশাআল্লাহ।"}</p>
@@ -234,10 +239,10 @@ export function QuickAccess(){
   const tiles=[["Live Majlis","/#live"],["Juma Bayan","/bayanaat/category/juma-bayan"],
     ["Kobita","/ashaars"],["Books","/books/category/bangla-books"],
     ["Posters","/documents/bangla"],["Ask Hazrat","/ask-hazrat"]];
-  return <nav aria-label="Quick access" className="card mt-4 grid grid-cols-2 overflow-hidden min-[520px]:grid-cols-3 lg:grid-cols-6">
+  return <nav aria-label="Quick access" className="card mx-auto mt-6 grid max-w-[940px] grid-cols-3 gap-y-5 px-2 py-5 min-[520px]:grid-cols-6 lg:px-4">
     {tiles.map(([label,href],n)=><Link key={href} href={href}
-      className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1 border-[var(--border)] px-3 py-3 text-center text-sm font-bold transition hover:bg-[var(--surface2)]"
-      style={{borderRightWidth:n%6!==5?1:0,borderBottomWidth:1}}>
-      <span className="text-[11px] font-extrabold" style={{color:"var(--gold-dark)"}}>{String(n+1).padStart(2,"0")}</span>{label}</Link>)}
+      className="group flex flex-col items-center gap-2 px-2 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-extrabold transition group-hover:-translate-y-0.5" style={{background:"var(--icon-bg)",color:"var(--teal)"}}>{String(n+1).padStart(2,"0")}</span>
+      <span className="text-[13px] leading-snug sm:text-sm">{label}</span></Link>)}
   </nav>;
 }
