@@ -97,7 +97,7 @@ export function Header(){
   return <>
   {/* utility bar */}
   <div className="text-white" style={{background:"#304154"}}>
-    <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] sm:px-4 md:text-[11px]">
+    <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] sm:px-4 md:text-[11px]">
       <p className="truncate">Khanqah Imdadia Ashrafia Akhtaria · Dhaka</p>
       <div className="flex flex-none gap-2">
         <Link href="/ask-hazrat" className="rounded-full border border-[#e6c67c]/70 px-3 py-1 text-[#e6c67c]">Ask Hazrat</Link>
@@ -107,15 +107,15 @@ export function Header(){
   </div>
   {/* masthead: original logo + name calligraphy, centred */}
   <div className="pattern" style={{background:"linear-gradient(180deg,#f5f7fa,#ffffff)"}}>
-    <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-4 md:gap-10 md:py-7">
-      <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="hidden h-16 w-16 flex-none object-contain sm:block md:h-20 md:w-20"/>
-      <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-16 w-auto max-w-[86%] object-contain md:max-h-24 md:max-w-[38%]"/>
-      <Image src={SITE.khalifa} alt="Khalifa Mujaaz-e-bayt" width={160} height={110} className="hidden h-auto max-h-24 w-auto object-contain lg:block"/>
-      <Image src={SITE.walaName} alt="Hazrat Maulana Shah Hakeem Muhammad Akhtar Saheb" width={640} height={110} className="hidden h-auto max-h-24 w-auto max-w-[38%] object-contain md:block"/>
+    <div className="mx-auto flex max-w-[1400px] items-center justify-center gap-4 px-4 py-3 md:gap-8 md:py-5">
+      <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={100} height={99} priority className="hidden h-14 w-14 flex-none object-contain sm:block md:h-[4.5rem] md:w-[4.5rem]"/>
+      <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-14 w-auto max-w-[86%] object-contain md:max-h-[5.5rem] md:max-w-[36%]"/>
+      <Image src={SITE.khalifa} alt="Khalifa Mujaaz-e-bayt" width={160} height={110} className="hidden h-auto max-h-[5.5rem] w-auto object-contain lg:block"/>
+      <Image src={SITE.walaName} alt="Hazrat Maulana Shah Hakeem Muhammad Akhtar Saheb" width={640} height={110} className="hidden h-auto max-h-[5.5rem] w-auto max-w-[36%] object-contain md:block"/>
     </div>
   </div>
   <header className="sticky top-0 z-40 shadow-lg" style={{background:"#132232"}}>
-    <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2 sm:px-4 md:gap-3 md:py-2.5">
+    <div className="mx-auto flex max-w-[1400px] items-center gap-2 px-3 py-2 sm:px-4 md:gap-3 md:py-2.5">
       <Logo/>
       <nav className="ml-2 hidden flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Main">
         {NAV.map(n=><div key={n.label} className="group relative">

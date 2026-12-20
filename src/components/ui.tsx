@@ -78,18 +78,18 @@ export function SectionHead({title,bn,desc,href}:{title:string;bn?:string;desc?:
     <div className="flex gap-3 md:gap-4">
       <span className="w-[3px] flex-none rounded-full" style={{background:"linear-gradient(180deg,#c39a3f,#e6c67c)"}} aria-hidden/>
       <div>{bn&&<p className="bn eyebrow !tracking-[.22em]">{bn}</p>}
-      <h2 className="mt-1 text-[24px] font-extrabold leading-tight tracking-tight md:text-4xl">{title}</h2>
+      <h2 className="mt-1 text-[22px] font-extrabold leading-tight tracking-tight md:text-[32px]">{title}</h2>
       {desc&&<p className="mt-1 text-sm" style={{color:"var(--muted)"}}>{desc}</p>}</div>
     </div>
     {href&&<Link href={href} className="flex flex-none items-center gap-1 self-start pt-1 text-xs font-extrabold uppercase tracking-widest hover:text-[var(--gold-dark)]" style={{color:"var(--gold-dark)"}}>View all <ChevronRight size={14}/></Link>}
   </div>;
 }
 export function PageHead({title,bn,desc}:{title:string;bn?:string;desc?:string}){
-  return <div className="pattern mb-6 overflow-hidden rounded-3xl px-5 py-9 text-center text-white md:mb-8 md:rounded-[2rem] md:px-6 md:py-14"
+  return <div className="pattern mb-6 overflow-hidden rounded-3xl px-5 py-8 text-center text-white md:mb-8 md:rounded-[2rem] md:px-6 md:py-11"
     style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
     <p className="ar text-xl" style={{color:"#e6c67c"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <p className="eyebrow mt-2 !text-[#e6c67c]">KhanqahBD</p>
-    <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">{title}</h1>
+    <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight md:text-[44px]">{title}</h1>
     {bn&&<p className="bn mt-2 text-lg" style={{color:"#e6c67c"}}>{bn}</p>}
     {desc&&<p className="mx-auto mt-2 max-w-xl text-sm text-white/80">{desc}</p>}
   </div>;

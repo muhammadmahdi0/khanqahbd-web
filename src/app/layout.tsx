@@ -24,7 +24,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){
       <script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem('khanqah-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`}}/>
       <PlayerProvider>
         <Header/>
-        <main className="mx-auto w-full max-w-7xl px-3 pb-10 sm:px-4">{children}</main>
+        <main className="mx-auto w-full max-w-[1400px] px-3 pb-10 sm:px-5 lg:px-8">{children}</main>
         <Footer/>
       </PlayerProvider>
     </body>

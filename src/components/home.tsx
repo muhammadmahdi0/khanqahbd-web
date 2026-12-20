@@ -33,10 +33,10 @@ export function Hero({banners=[{image:SITE.banner2}]}:{banners?:Banner[]}){
       {slides.map((x,n)=><button key={x.src+n} role="tab" aria-selected={n===i} aria-label={`Banner ${n+1}`} onClick={()=>setI(n)}
         className="h-2 rounded-full transition-all" style={{width:n===i?32:10,background:n===i?"var(--gold)":"var(--border)"}}/>)}
     </div>
-    <div className="card pattern relative mt-3 overflow-hidden px-5 py-7 text-center md:mt-5 md:px-12 md:py-10">
+    <div className="card pattern relative mt-3 overflow-hidden px-5 py-6 text-center md:mt-5 md:px-10 md:py-9">
       <p className="ar text-xl md:text-2xl" style={{color:"var(--gold-dark)"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p className="eyebrow mt-3">{s.tag}</p>
-      <h1 className="mx-auto mt-2 max-w-3xl text-[26px] font-extrabold leading-tight md:text-5xl">
+      <h1 className="mx-auto mt-2 max-w-3xl text-[25px] font-extrabold leading-[1.15] tracking-tight md:text-[42px]">
         Hazrat Maulana Shah <span className="gold-grad">Abdul Matin</span> Bin Hussain Sahib <span className="text-xl align-middle md:text-2xl">(db)</span></h1>
       <p className="mt-3 flex flex-wrap justify-center gap-2">{SITE.titles.map(t=>
         <span key={t} className="rounded-full border px-3 py-1 text-xs font-semibold" style={{borderColor:"var(--border)",color:"var(--muted)"}}>{t}</span>)}</p>
