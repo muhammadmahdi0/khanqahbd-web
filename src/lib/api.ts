@@ -29,7 +29,7 @@ export type HomeData = {
 const empty: ListResult = { items: [], source: "empty" };
 
 /* ---------- low-level fetch: timeout + ISR, never throws ---------- */
-async function apiGet(path: string, revalidate = 1800): Promise<Record<string, unknown> | null> {
+async function apiGet(path: string, revalidate = 600): Promise<Record<string, unknown> | null> {
   try {
     const r = await fetch(`${apiBase()}/${path}`, {
       signal: AbortSignal.timeout(8000),
