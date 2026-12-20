@@ -31,9 +31,9 @@ export function AudioDetail({item,backHref,backLabel,sharePath}:{item:Item;backH
     .filter(r=>r[2]) as [typeof Eye,string,string][];
   return <div className="mx-auto max-w-3xl pt-4">
     <Link href={backHref} className="text-sm font-bold hover:text-[var(--gold)]">← {backLabel}</Link>
-    <div className="pattern mt-4 rounded-[2rem] p-6 text-white md:p-10" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)"}}>
+    <div className="pattern mt-4 rounded-3xl p-5 text-white md:rounded-[2rem] md:p-10" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)"}}>
       <p className="ar text-center text-xl" style={{color:"#e3c565"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <h1 className="mt-3 text-center text-2xl font-extrabold leading-snug md:text-3xl">{item.title}</h1>
+      <h1 className="mt-3 text-center text-[21px] font-extrabold leading-snug md:text-3xl">{item.title}</h1>
       <p className="mt-2 text-center text-sm text-white/75">{SITE.hazrat}</p>
       <div className="mt-7 flex items-center justify-center gap-4">
         <PlayButton item={item} size={72}/>
@@ -49,7 +49,7 @@ export function AudioDetail({item,backHref,backLabel,sharePath}:{item:Item;backH
         <span className="flex items-center gap-2 text-sm font-semibold" style={{color:"var(--muted)"}}><Icon size={16}/>{k}</span>
         <span className="text-right text-sm font-bold">{v}</span></div>)}
     </div>
-    {item.details&&<div className="card mt-5 p-6">
+    {item.details&&<div className="card mt-5 p-5 md:p-6">
       <h2 className="mb-2 font-extrabold">Details <span className="bn" style={{color:"var(--gold)"}}>বিস্তারিত</span></h2>
       <p className="bn whitespace-pre-line leading-relaxed" dir="auto">{item.details}</p></div>}
   </div>;

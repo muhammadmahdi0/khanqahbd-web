@@ -8,11 +8,11 @@ export const metadata={title:"Selected Bayanaat"};
 export default async function Page({params}:{params:Promise<{page?:string[]}>}){
   const {page}=await params; const p=pageNum(page);
   const result=await getSelectedList(p);
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title="Selected Bayanaat" bn="নির্বাচিত বয়ানসমূহ"
       desc={result.total!==undefined?`${result.total} collections`:undefined}/>
     {result.items.length?<>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {result.items.map(i=><Link key={i.slug||i.id} href={`/selected-bayanaat/${i.slug||i.id}`}
           className="card group overflow-hidden transition hover:-translate-y-1">
           <div className="relative aspect-[16/10]" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)"}}>

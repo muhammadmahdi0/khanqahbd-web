@@ -5,7 +5,7 @@ export const dynamic="force-dynamic";
 export default async function Page({searchParams}:{searchParams:Promise<{page?:string}>}){
   const sp=await searchParams; const p=Math.max(1,parseInt(sp.page??"1",10)||1);
   const [result,info]=await Promise.all([getCategory("urdu-bayan",p),getCategoryInfo("urdu-bayan")]);
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title={info?.title||"Urdu Bayan"} bn="উর্দু বয়ান"
       desc={result.total!==undefined?`${result.total} audios`:undefined}/>
     <div className="mb-6 flex justify-center gap-2">

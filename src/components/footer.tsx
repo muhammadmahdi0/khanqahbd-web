@@ -5,7 +5,7 @@ import { NAV, SITE } from "@/lib/site";
 import { SubscribeForm } from "./forms";
 export default function Footer(){
   return <footer className="pattern mt-16 text-white" style={{background:"linear-gradient(160deg,#0a5c50,#042b27)"}}>
-    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 md:py-14 lg:grid-cols-4">
       <div>
         <span className="inline-flex items-center rounded-2xl bg-white px-3 py-2"><Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={160} height={56} className="h-12 w-auto object-contain"/></span>
         <p className="mt-3 text-lg font-extrabold tracking-wide">KHANQAH<span style={{color:"#e3c565"}}>BD</span></p>
@@ -49,7 +49,7 @@ export default function Footer(){
         </ul>
       </div>
     </div>
-    <div className="border-t border-white/15 py-5 text-center text-xs text-white/65">
+    <div className="border-t border-white/15 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5 text-center text-xs text-white/65 md:pb-5">
       © {new Date().getFullYear()} {SITE.khanqah} · KhanqahBD
     </div>
   </footer>;

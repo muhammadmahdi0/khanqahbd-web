@@ -69,3 +69,4 @@ and the 3 verified hero banner URLs. No invented titles are ever shown.
 - Sticky glass header with dropdowns, mobile drawer + bottom nav, dark/light
   toggle, SEO/OG metadata, PWA manifest
 - Banners are shown clean and whole — no overlay text/gradient/buttons; titles and CTAs sit below the hero banner, Home Banner download is in its caption row. Original logo + header name artwork restored from khanqahbd.com/assets/images/.
+- Mobile optimisation (2026-12-20): compact header/logo, full-bleed clean hero banner, stacked CTAs, 44px touch targets, 16px inputs (no iOS zoom), player controls visible on mobile above bottom nav, footer clearance for bottom nav, snap rails, tighter section spacing/grids, reduced-motion support.

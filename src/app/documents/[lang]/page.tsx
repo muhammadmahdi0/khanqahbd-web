@@ -8,7 +8,7 @@ export default async function Page({params,searchParams}:
   const p=Math.max(1,parseInt(sp.page??"1",10)||1);
   const result=await getDocuments(lang,p);
   const label=lang[0].toUpperCase()+lang.slice(1);
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title={`${label} Posters`} bn="পোস্টার ও মালফুজাত"
       desc={result.total!==undefined?`${result.total} posters & documents`:undefined}/>
     <div className="mb-6 flex justify-center gap-2">

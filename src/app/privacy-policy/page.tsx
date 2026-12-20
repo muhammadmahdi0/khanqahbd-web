@@ -10,7 +10,7 @@ const SECTIONS:[string,string][]=[
 ["Changes to This Privacy Policy","We may update this policy from time to time. Any change will be published on this page, and continued use of the site after a change means you accept the updated policy."],
 ];
 export default function Page(){
-  return <div className="mx-auto max-w-3xl pt-4"><PageHead title="Privacy Policy" bn="গোপনীয়তা নীতি"/>
+  return <div className="mx-auto max-w-3xl pt-3 md:pt-4"><PageHead title="Privacy Policy" bn="গোপনীয়তা নীতি"/>
     <div className="card space-y-7 p-6 md:p-9">
       {SECTIONS.map(([h,b])=><section key={h}><h2 className="text-lg font-extrabold" style={{color:"var(--teal)"}}>{h}</h2>
         <p className="mt-1.5 leading-relaxed" style={{color:"var(--muted)"}}>{b}</p></section>)}

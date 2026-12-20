@@ -48,7 +48,7 @@ export function PlayerProvider({children}:{children:React.ReactNode}){
       onTimeUpdate={e=>setTime(e.currentTarget.currentTime)}
       onLoadedMetadata={e=>setDur(e.currentTarget.duration)}
       onEnded={()=>step(1)} />
-    {current&&<div className="fixed inset-x-2 bottom-[4.6rem] md:bottom-4 z-50 mx-auto max-w-3xl rounded-3xl border p-3 shadow-2xl backdrop-blur"
+    {current&&<div className="fixed inset-x-2 bottom-[calc(4.9rem+env(safe-area-inset-bottom))] md:bottom-4 z-50 mx-auto max-w-3xl rounded-3xl border p-2.5 shadow-2xl backdrop-blur sm:p-3"
       style={{background:"color-mix(in srgb, var(--teal-deep) 94%, transparent)",borderColor:"var(--gold)",color:"#f4efe0"}} role="region" aria-label="Audio player">
       <div className="flex items-center gap-3">
         <button aria-label={playing?"Pause":"Play"} onClick={toggle} className="flex h-12 w-12 flex-none items-center justify-center rounded-full" style={{background:"linear-gradient(135deg,#c9a227,#e3c565)",color:"#2a2003"}}>
@@ -62,12 +62,12 @@ export function PlayerProvider({children}:{children:React.ReactNode}){
             <span>{current.category==="live"?"LIVE":fmt(dur)}</span>
           </div>
         </div>
-        <div className="hidden items-center gap-1 sm:flex">
+        <div className="flex items-center gap-0.5 sm:gap-1">
           <button aria-label="Previous" disabled={idx<=0} onClick={()=>step(-1)} className="p-2 disabled:opacity-30"><SkipBack size={18}/></button>
           <button aria-label="Next" disabled={idx<0||idx>=queue.length-1} onClick={()=>step(1)} className="p-2 disabled:opacity-30"><SkipForward size={18}/></button>
           <button aria-label="Playback speed" className="w-11 text-xs font-bold" onClick={()=>{const s=speed>=2?0.75:+(speed+0.25).toFixed(2);setSpeed(s);if(audioRef.current)audioRef.current.playbackRate=s;}}>{speed}×</button>
           <button aria-label={muted?"Unmute":"Mute"} onClick={()=>{setMuted(!muted);if(audioRef.current)audioRef.current.muted=!muted;}} className="p-2">{muted||vol===0?<VolumeX size={18}/>:<Volume2 size={18}/>}</button>
-          <input aria-label="Volume" type="range" min={0} max={1} step={0.05} value={muted?0:vol} className="w-16"
+          <input aria-label="Volume" type="range" min={0} max={1} step={0.05} value={muted?0:vol} className="hidden w-16 sm:block"
             onChange={e=>{const v=Number(e.target.value);setVol(v);setMuted(false);if(audioRef.current){audioRef.current.volume=v;audioRef.current.muted=false;}}}/>
           <button aria-label="Share" onClick={share} className="p-2"><Share2 size={18}/></button>
           {current.file&&<a aria-label="Download" href={current.file} download className="p-2"><Download size={18}/></a>}
@@ -80,9 +80,9 @@ export function PlayerProvider({children}:{children:React.ReactNode}){
 
 /* ---------------- header / drawer / bottom nav ---------------- */
 function Logo(){return <Link href="/" className="flex items-center gap-2.5" aria-label="KhanqahBD home">
-  <span className="flex h-12 items-center rounded-2xl bg-white px-2 py-1 shadow-sm ring-1 ring-black/5">
-    <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={120} height={48} priority className="h-10 w-auto object-contain"/></span>
-  <span className="leading-tight"><span className="block text-[15px] font-extrabold tracking-wide">KHANQAH<span style={{color:"var(--gold)"}}>BD</span></span>
+  <span className="flex h-11 items-center rounded-2xl bg-white px-1.5 py-1 shadow-sm ring-1 ring-black/5 md:h-12 md:px-2">
+    <Image src={SITE.logo} alt="Khanqah Imdadia Ashrafia Akhtaria logo" width={120} height={48} priority className="h-9 w-auto object-contain md:h-10"/></span>
+  <span className="hidden leading-tight min-[420px]:block"><span className="block text-[15px] font-extrabold tracking-wide">KHANQAH<span style={{color:"var(--gold)"}}>BD</span></span>
   <span className="bn block text-[11px]" style={{color:"var(--muted)"}}>খানকাহ ইমদাদিয়া আশরাফিয়া আখতারিয়া</span></span></Link>}
 
 export function Header(){
@@ -96,7 +96,7 @@ export function Header(){
   const submit=(e:React.FormEvent)=>{e.preventDefault();if(q.trim())router.push(`/search?q=${encodeURIComponent(q.trim())}`);};
   return <>
   <header className="sticky top-0 z-40 border-b backdrop-blur-xl" style={{background:"color-mix(in srgb, var(--bg) 86%, transparent)",borderColor:"var(--border)"}}>
-    <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
+    <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2 sm:px-4 md:gap-3 md:py-2.5">
       <Logo/>
       <nav className="ml-2 hidden flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Main">
         {NAV.map(n=><div key={n.label} className="group relative">
@@ -132,7 +132,7 @@ export function Header(){
     <div className="grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
       {[{label:"Home",href:"/",icon:Home},{label:"Bayan",href:"/bayanaat/waiz/maulana-shah-abdul-mateen-sahib",icon:Headphones},
         {label:"Live",href:"/#live",icon:Radio},{label:"Kobita",href:"/ashaars",icon:BookOpen},{label:"Books",href:"/books/category/bangla-books",icon:BookOpen}]
-        .map((n,i)=>{const Icon=n.icon;const active=path===n.href;return <Link key={n.label} href={n.href}
+        .map((n,i)=>{const Icon=n.icon;const active=n.href==="/"?path==="/":path.startsWith(n.href.split("#")[0])&&n.href!=="/#live";return <Link key={n.label} href={n.href}
           className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold" style={{color:active?"var(--gold)":"var(--muted)"}}>
           <span className={i===2?"arch flex h-9 w-9 items-center justify-center text-white":""} style={i===2?{background:"linear-gradient(160deg,#0a5c50,#063f3a)",border:"1.5px solid #c9a227"}:{}}><Icon size={i===2?17:20}/></span>{n.label}</Link>})}
     </div>

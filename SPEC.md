@@ -62,3 +62,4 @@ info@khanqahbd.com, Play `com.khanqahbd`, App Store id1537836388.
 - Fallbacks only when API unreachable: `src/data/books.json` (343), seed bayan 5302,
   3 verified banner URLs. Never invented titles.
 - Banner presentation (2026-12-20 user correction): banners clean/whole, nothing overlaid; download only Home Banner + Posters, below the image. Original logo + name artwork restored.
+- Mobile optimisation (2026-12-20): compact header/logo, full-bleed clean hero banner, stacked CTAs, 44px touch targets, 16px inputs (no iOS zoom), player controls visible on mobile above bottom nav, footer clearance for bottom nav, snap rails, tighter section spacing/grids, reduced-motion support.

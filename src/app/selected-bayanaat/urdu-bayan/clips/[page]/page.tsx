@@ -5,7 +5,7 @@ export const dynamic="force-dynamic";
 export default async function Page({params}:{params:Promise<{page:string}>}){
   const {page}=await params; const p=Math.max(1,parseInt(page,10)||1);
   const [result,info]=await Promise.all([getClips("urdu-bayan",p),getCategoryInfo("urdu-bayan")]);
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title="Urdu Bayan Clips" bn="উর্দু বয়ান ক্লিপ"
       desc={result.total!==undefined?`${result.total} clips`:undefined}/>
     <div className="mb-6 flex justify-center gap-2">

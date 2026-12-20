@@ -20,9 +20,9 @@ export function Hero({banners=[{image:SITE.banner2}]}:{banners?:Banner[]}){
   const [i,setI]=useState(0);
   useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%slides.length),6000);return()=>clearInterval(t);},[slides.length]);
   const s=slides[i%slides.length];
-  return <section className="mt-4">
+  return <section className="mt-3 md:mt-4">
     {/* banner shown clean and whole — no text, gradient or buttons over it */}
-    <div className="relative aspect-[2000/594] w-full overflow-hidden rounded-[2rem] shadow-xl" style={{border:"1px solid var(--gold)"}}>
+    <div className="relative -mx-3 aspect-[2000/594] overflow-hidden bg-white shadow-xl sm:mx-0 sm:rounded-[2rem]" style={{border:"1px solid var(--gold)"}}>
       {slides.map((sl,n)=>{const img=<Image key={sl.src+n} src={sl.src} alt="Khanqah Imdadia Ashrafia Akhtaria banner" fill priority={n===0} sizes="1280px"
         className="object-cover transition-opacity duration-700" style={{opacity:n===i%slides.length?1:0}}/>;
         return sl.link&&n===i%slides.length
@@ -34,23 +34,23 @@ export function Hero({banners=[{image:SITE.banner2}]}:{banners?:Banner[]}){
         className="h-2 rounded-full transition-all" style={{width:n===i?32:10,background:n===i?"var(--gold)":"var(--border)"}}/>)}
     </div>
     {/* original header name artwork, restored below the banner */}
-    <div className="mt-4 flex items-center justify-center gap-4 rounded-[2rem] bg-white px-4 py-3 shadow-sm ring-1 ring-black/5 md:gap-8 md:px-8">
-      <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-20 w-auto max-w-[72%] object-contain md:max-w-[42%]"/>
+    <div className="mt-3 flex items-center justify-center gap-4 rounded-3xl bg-white px-3 py-2.5 md:mt-4 md:rounded-[2rem] md:px-4 md:py-3 shadow-sm ring-1 ring-black/5 md:gap-8 md:px-8">
+      <Image src={SITE.shaikhName} alt="Hazrat Maulana Shah Abdul Mateen Bin Hussain Saheb" width={640} height={110} priority className="h-auto max-h-16 w-auto max-w-[92%] object-contain md:max-h-20 md:max-w-[42%]"/>
       <Image src={SITE.khalifa} alt="Khalifa Mujaaz-e-bayt" width={160} height={110} className="hidden h-auto max-h-20 w-auto object-contain md:block"/>
       <Image src={SITE.walaName} alt="Hazrat Maulana Shah Hakeem Muhammad Akhtar Saheb" width={640} height={110} className="hidden h-auto max-h-20 w-auto max-w-[42%] object-contain md:block"/>
     </div>
-    <div className="pattern relative mt-4 overflow-hidden rounded-[2rem] px-6 py-8 text-center text-white shadow-xl md:px-12" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)",border:"1px solid var(--gold)"}}>
+    <div className="pattern relative mt-3 overflow-hidden rounded-3xl px-5 py-6 text-center text-white shadow-xl md:mt-4 md:rounded-[2rem] md:px-12 md:py-8" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)",border:"1px solid var(--gold)"}}>
       <p className="ar text-xl md:text-2xl" style={{color:"#e3c565"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p className="mt-3 text-[11px] font-extrabold uppercase tracking-[.25em]" style={{color:"#e3c565"}}>{s.tag}</p>
-      <h1 className="mx-auto mt-2 max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">
+      <h1 className="mx-auto mt-2 max-w-3xl text-[26px] font-extrabold leading-tight md:text-5xl">
         Hazrat Maulana Shah <span className="gold-grad">Abdul Matin</span> Bin Hussain Sahib <span className="text-xl align-middle md:text-2xl">(db)</span></h1>
       <p className="mt-3 flex flex-wrap justify-center gap-2">{SITE.titles.map(t=>
         <span key={t} className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">{t}</span>)}</p>
       <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85">{SITE.lineage}</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href="#live" className="btn btn-gold"><Radio size={17}/> Live Broadcasting</Link>
-        <Link href="/bayanaat/waiz/maulana-shah-abdul-mateen-sahib" className="btn border border-white/40 bg-white/10 text-white backdrop-blur"><Headphones size={17}/> Listen Bayan</Link>
-        <Link href="/books/category/bangla-books" className="btn border border-white/40 bg-white/10 text-white backdrop-blur"><BookOpen size={17}/> Books</Link>
+      <div className="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3 md:mt-6 md:flex md:flex-wrap md:justify-center md:gap-3">
+        <Link href="#live" className="btn btn-gold justify-center"><Radio size={17}/> Live Broadcasting</Link>
+        <Link href="/bayanaat/waiz/maulana-shah-abdul-mateen-sahib" className="btn justify-center border border-white/40 bg-white/10 text-white backdrop-blur"><Headphones size={17}/> Listen Bayan</Link>
+        <Link href="/books/category/bangla-books" className="btn justify-center border border-white/40 bg-white/10 text-white backdrop-blur"><BookOpen size={17}/> Books</Link>
       </div>
     </div>
   </section>;
@@ -116,8 +116,8 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
   const diff=Math.max(0,+next.at-+now);
   const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;
   const isCurrent=current?.category==="live";
-  return <section id="live" className="mt-6 grid gap-4 lg:grid-cols-5">
-    <div className="pattern rounded-[2rem] p-6 text-white lg:col-span-3" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)"}}>
+  return <section id="live" className="mt-5 grid gap-3 scroll-mt-24 md:mt-6 md:gap-4 lg:grid-cols-5">
+    <div className="pattern rounded-3xl p-5 text-white md:rounded-[2rem] md:p-6 lg:col-span-3" style={{background:"linear-gradient(150deg,#0a5c50,#042b27)"}}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-xl font-extrabold"><Radio style={{color:"#e3c565"}}/> Live Broadcasting</h2>
         <span className="flex items-center gap-2 rounded-full px-3 py-1 text-xs font-extrabold tracking-widest"
@@ -129,7 +129,7 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
         className="btn btn-gold mt-5 disabled:cursor-not-allowed disabled:opacity-45">
         <Play size={17}/> {live?(isCurrent&&playing?"Pause Live":"Play Live"):"Live is Offair"}</button>
     </div>
-    <div className="card p-6 lg:col-span-2">
+    <div className="card p-5 md:p-6 lg:col-span-2">
       <h2 className="flex items-center gap-2 text-lg font-extrabold"><CalendarDays style={{color:"var(--gold)"}}/> Next Majlis</h2>
       <p className="mt-1 font-bold" style={{color:"var(--teal)"}}>{next.label}</p>
       <p className="text-sm" style={{color:"var(--muted)"}}>{next.when}</p>
@@ -159,8 +159,8 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
 }
 export function ContactAppSearch(){
   const [q,setQ]=useState(""); const router=useRouter();
-  return <section className="mt-6 grid gap-4 md:grid-cols-3">
-    <div className="card p-6">
+  return <section className="mt-4 grid gap-3 md:mt-6 md:grid-cols-3 md:gap-4">
+    <div className="card p-5 md:p-6">
       <h2 className="font-extrabold">Contact Us</h2>
       <div className="mt-3 space-y-2 text-sm">
         <a className="flex items-center gap-2 hover:text-[var(--teal)]" href={SITE.whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={16} style={{color:"var(--gold)"}}/> WhatsApp {SITE.whatsappLabel}</a>
@@ -168,14 +168,14 @@ export function ContactAppSearch(){
         <a className="flex items-center gap-2 hover:text-[var(--teal)]" href={`mailto:${SITE.email}`}><Mail size={16} style={{color:"var(--gold)"}}/> {SITE.email}</a>
       </div>
     </div>
-    <div className="card p-6">
+    <div className="card p-5 md:p-6">
       <h2 className="font-extrabold">Get Mobile App</h2>
       <div className="mt-3 flex flex-col gap-2">
         <a href={SITE.play} target="_blank" rel="noreferrer" className="btn btn-teal justify-center"><Smartphone size={16}/> Google Play</a>
         <a href={SITE.appStore} target="_blank" rel="noreferrer" className="btn btn-ghost justify-center"><Smartphone size={16}/> App Store</a>
       </div>
     </div>
-    <div className="card pattern p-6">
+    <div className="card pattern p-5 md:p-6">
       <h2 className="font-extrabold">Search Bayan</h2>
       <form className="mt-3 flex gap-2" role="search" onSubmit={e=>{e.preventDefault();if(q.trim())router.push(`/search?q=${encodeURIComponent(q.trim())}`);}}>
         <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search title…" aria-label="Search bayan"
@@ -189,7 +189,7 @@ export function ContactAppSearch(){
 export function QuoteBanner({doc}:{doc?:Item|null}){
   const image=doc?.image||SITE.banner2;
   const target=doc?.file||image;
-  return <section className="mt-6 overflow-hidden rounded-[2rem]" style={{border:"1px solid var(--gold)"}}>
+  return <section className="mt-5 overflow-hidden rounded-3xl md:mt-6 md:rounded-[2rem]" style={{border:"1px solid var(--gold)"}}>
     {/* banner shown clean and whole — nothing over it */}
     <a href={target} target="_blank" rel="noreferrer" aria-label={doc?.title||"Home banner"} className="block bg-white">
       <Image src={image} alt={doc?.title||"Home banner — KhanqahBD"} width={1600} height={900} sizes="1280px" className="h-auto w-full object-contain"/>
@@ -202,7 +202,7 @@ export function QuoteBanner({doc}:{doc?:Item|null}){
 }
 export function SafarList({items}:{items?:SafarItem[]}){
   const list: SafarItem[]=items?.length?items:SAFAR.map(t=>({title:t,slug:""}));
-  return <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  return <ol className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 md:gap-3 lg:grid-cols-4">
     {list.map((s,i)=><li key={s.slug+s.title}><Link href={s.slug?`/bayanaat/category/${s.slug}`:"/asfaar"}
       className="card flex items-center gap-3 p-4 transition hover:-translate-y-0.5">
       <span className="arch flex h-11 w-10 flex-none items-center justify-center font-extrabold text-white"
@@ -217,8 +217,8 @@ export function BannerStrip({banners}:{banners:Banner[]}){
   const [sel,setSel]=useState<string|null>(null);
   if(banners.length<2)return null;
   return <section className="mt-12">
-    <div className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 pb-2">
-      {banners.map((b,n)=>{const src=b.image;return <figure key={src} className="card group w-72 flex-none overflow-hidden md:w-96">
+    <div className="no-scrollbar -mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 sm:-mx-4 sm:gap-4 sm:px-4">
+      {banners.map((b,n)=>{const src=b.image;return <figure key={src} className="card group w-[78vw] max-w-80 flex-none snap-center overflow-hidden sm:w-72 md:w-96 md:max-w-none">
         <button className="relative block aspect-[16/9] w-full" onClick={()=>setSel(src)} aria-label={`View banner ${n+1}`}>
           <Image src={src} alt={`KhanqahBD banner ${n+1}`} fill sizes="384px" className="object-cover transition group-hover:scale-105"/>
         </button>

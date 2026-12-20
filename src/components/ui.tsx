@@ -32,11 +32,11 @@ export function AudioList({items,detailBase="/bayan"}:{items:Item[];detailBase?:
     <div className="hidden grid-cols-[3.5rem_1fr_7rem_6rem_8rem] gap-3 border-b px-5 py-3 text-[11px] font-extrabold uppercase tracking-widest md:grid"
       style={{borderColor:"var(--border)",color:"var(--muted)",background:"var(--surface2)"}}>
       <span>ID</span><span>Title</span><span>Date</span><span>Size</span><span className="text-right">Listen</span></div>
-    <ul>{items.map((i,n)=><li key={i.id+n} className="flex items-center gap-3 border-b px-4 py-3 last:border-0 hover:bg-[var(--surface2)]/60 md:grid md:grid-cols-[3.5rem_1fr_7rem_6rem_8rem] md:px-5"
+    <ul>{items.map((i,n)=><li key={i.id+n} className="flex items-center gap-2.5 border-b px-3 py-3 sm:gap-3 sm:px-4 last:border-0 hover:bg-[var(--surface2)]/60 md:grid md:grid-cols-[3.5rem_1fr_7rem_6rem_8rem] md:px-5"
       style={{borderColor:"var(--border)"}}>
       <span className="hidden text-sm font-bold md:block" style={{color:"var(--gold)"}}>{i.id}</span>
       <div className="min-w-0 flex-1">
-        <Link href={`${detailBase}/${i.id}`} className="block truncate font-semibold hover:text-[var(--teal)]" title={i.title}>{i.title}
+        <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 font-semibold leading-snug hover:text-[var(--teal)] md:truncate" title={i.title}>{i.title}
           {i.isNew&&<span className="ml-2 rounded-full px-2 py-0.5 align-middle text-[10px] font-extrabold uppercase tracking-widest text-white" style={{background:"#b91c1c"}}>New</span>}</Link>
         <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs" style={{color:"var(--muted)"}}>
           {i.voice&&<span>{i.voice}</span>}{i.poet&&<span>Poet: {i.poet}</span>}{meta(i).map((m,k)=>{const I=m.icon;return <span key={k} className="inline-flex items-center gap-1"><I size={12}/>{m.v}</span>})}
@@ -50,7 +50,7 @@ export function AudioList({items,detailBase="/bayan"}:{items:Item[];detailBase?:
       </span></li>)}</ul></div>;
 }
 export function EmptyState({title="Nothing here yet",bn,originalPath}:{title?:string;bn?:string;originalPath?:string}){
-  return <div className="card pattern px-6 py-12 text-center">
+  return <div className="card pattern px-5 py-10 text-center md:px-6 md:py-12">
     <div className="arch mx-auto mb-4 flex h-16 w-14 items-end justify-center pb-2" style={{background:"var(--surface2)",border:"1.5px solid var(--gold)"}}>
       <BookOpen size={22} style={{color:"var(--gold)"}}/></div>
     <h3 className="text-lg font-bold">{title}</h3>
@@ -74,24 +74,24 @@ export function Pagination({page,lastPage,base,query="",alwaysPage=false,queryPa
   </nav>;
 }
 export function SectionHead({title,bn,desc,href}:{title:string;bn?:string;desc?:string;href?:string}){
-  return <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+  return <div className="mb-4 flex flex-wrap items-end justify-between gap-2 md:mb-5 md:gap-3">
     <div><div className="mb-1.5 h-1 w-12 rounded-full" style={{background:"linear-gradient(90deg,#c9a227,#e3c565)"}}/>
-      <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">{title}{bn&&<span className="bn ml-3 text-lg font-semibold" style={{color:"var(--gold)"}}>{bn}</span>}</h2>
+      <h2 className="text-[21px] font-extrabold tracking-tight md:text-3xl">{title}{bn&&<span className="bn ml-2 text-base font-semibold md:ml-3 md:text-lg" style={{color:"var(--gold)"}}>{bn}</span>}</h2>
       {desc&&<p className="mt-1 text-sm" style={{color:"var(--muted)"}}>{desc}</p>}</div>
     {href&&<Link href={href} className="btn btn-ghost !py-2 text-xs uppercase tracking-widest">View More <ChevronRight size={14}/></Link>}
   </div>;
 }
 export function PageHead({title,bn,desc}:{title:string;bn?:string;desc?:string}){
-  return <div className="pattern mb-8 overflow-hidden rounded-[2rem] px-6 py-10 text-center text-white md:py-14"
+  return <div className="pattern mb-6 overflow-hidden rounded-3xl px-5 py-8 text-center text-white md:mb-8 md:rounded-[2rem] md:px-6 md:py-14"
     style={{background:"linear-gradient(150deg,#0a5c50,#063f3a 65%)"}}>
     <p className="ar text-xl" style={{color:"#e3c565"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">{title}</h1>
+    <h1 className="mt-2 text-2xl font-extrabold leading-tight md:text-4xl">{title}</h1>
     {bn&&<p className="bn mt-2 text-lg" style={{color:"#e3c565"}}>{bn}</p>}
     {desc&&<p className="mx-auto mt-2 max-w-xl text-sm text-white/80">{desc}</p>}
   </div>;
 }
 export function ClipGrid({items}:{items:Item[]}){
-  return <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+  return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
     {items.map(i=><Link key={i.id} href={`/clip/${i.id}`} className="card group overflow-hidden transition hover:-translate-y-1">
       <div className="relative aspect-[4/5]" style={{background:"linear-gradient(160deg,#0a5c50,#063f3a)"}}>
         {i.image&&<Image src={i.image} alt={i.title} fill sizes="(max-width:640px)50vw,240px" className="object-cover"/>}
@@ -109,7 +109,7 @@ export function PosterGrid({items}:{items:Item[]}){
   const posters=items.filter(i=>!isPdf(i));
   const docs=items.filter(isPdf);
   return <>
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {posters.map(i=><div key={i.id} className="card group overflow-hidden">
         <button className="relative block aspect-[3/4] w-full" onClick={()=>setSel(i)} aria-label={`View poster ${i.title}`}
           style={{background:"linear-gradient(165deg,#0a5c50,#063f3a)"}}>
@@ -145,7 +145,7 @@ export function PosterGrid({items}:{items:Item[]}){
   </>;
 }
 export function BookGrid({items}:{items:Item[]}){
-  return <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+  return <div className="grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
     {items.map(b=><article key={b.id} className="card group overflow-hidden transition hover:-translate-y-1">
       <a href={b.file?`https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}`:undefined} target="_blank" rel="noreferrer" className="relative block aspect-[3/4]" aria-label={`Read ${b.title}`}
         style={{background:"linear-gradient(165deg,#0a5c50,#063f3a)"}}>

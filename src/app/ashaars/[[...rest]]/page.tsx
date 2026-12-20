@@ -23,11 +23,11 @@ export default async function Page({params,searchParams}:
   const selCls="w-full rounded-full border px-4 py-2.5 text-sm outline-none";
   const selStyle={borderColor:"var(--border)",background:"var(--surface)"};
   const labelCls="mb-1.5 block text-xs font-extrabold uppercase tracking-widest";
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title="Kobita / Ashaar" bn="কবিতা ও আশআর"
       desc={result.total!==undefined?`${result.total} kobita — Hamd, Naat and Ashaar`
         :"Hamd, Naat and Ashaar — search by title, voice, poet or language"}/>
-    <form action="/ashaars" method="get" className="card mb-6 grid gap-4 p-5 md:grid-cols-2 lg:grid-cols-4">
+    <form action="/ashaars" method="get" className="card mb-5 grid gap-3 p-4 md:mb-6 md:gap-4 md:p-5 md:grid-cols-2 lg:grid-cols-4">
       <div>
         <label className={labelCls} style={{color:"var(--muted)"}} htmlFor="kq">Search Term</label>
         <input id="kq" name="q" defaultValue={q} placeholder="Kobita title…"

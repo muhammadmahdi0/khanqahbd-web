@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: { title:"KhanqahBD", description:SITE.hazrat, type:"website", images:[SITE.banner2] },
   twitter: { card:"summary_large_image", title:"KhanqahBD", description:SITE.hazrat, images:[SITE.banner2] },
 };
-export const viewport = { themeColor: "#063f3a", width:"device-width", initialScale:1 };
+export const viewport = { themeColor: "#063f3a", width:"device-width", initialScale:1, viewportFit:"cover" as const };
 
 export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${hind.variable} ${amiri.variable}`}>
@@ -24,7 +24,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){
       <script dangerouslySetInnerHTML={{__html:`try{var t=localStorage.getItem('khanqah-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`}}/>
       <PlayerProvider>
         <Header/>
-        <main className="mx-auto w-full max-w-7xl px-4 pb-24 md:pb-10">{children}</main>
+        <main className="mx-auto w-full max-w-7xl px-3 pb-10 sm:px-4">{children}</main>
         <Footer/>
       </PlayerProvider>
     </body>

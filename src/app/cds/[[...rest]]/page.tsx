@@ -10,7 +10,7 @@ export default async function Page({params}:{params:Promise<{rest?:string[]}>}){
   const p=Math.max(1,parseInt(category?(rest[1]??"1"):(rest[0]??"1"),10)||1);
   const result=await getCds(category,p);
   const base=category?`/cds/${category}`:"/cds";
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title="CDs" bn="সিডি সংকলন"
       desc={result.total!==undefined?`${result.total} CDs`:undefined}/>
     {result.items.length?<>

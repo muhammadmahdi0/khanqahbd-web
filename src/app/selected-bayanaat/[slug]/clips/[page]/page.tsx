@@ -6,7 +6,7 @@ export const dynamic="force-dynamic";
 export default async function Page({params}:{params:Promise<{slug:string;page:string}>}){
   const {slug,page}=await params; const p=Math.max(1,parseInt(page,10)||1);
   const [result,info]=await Promise.all([getClips(slug,p),getCategoryInfo(slug)]);
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title={`${info?.title||catTitle(slug).title} Clips`} bn="ভিডিও ক্লিপ"
       desc={result.total!==undefined?`${result.total} clips`:undefined}/>
     <div className="mb-6 flex justify-center gap-2">

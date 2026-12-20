@@ -119,7 +119,7 @@ export function AskHazratForm() {
       setState("err"); setMsg(err instanceof Error ? err.message : "Could not send.");
     }
   };
-  return <form onSubmit={submit} className="card grid gap-4 p-6 md:grid-cols-2 md:p-8" aria-label="Ask Hazrat">
+  return <form onSubmit={submit} className="card grid gap-4 p-5 md:grid-cols-2 md:p-8" aria-label="Ask Hazrat">
     {FIELDS.map((f) => <label key={f.name} className={f.textarea || f.name === "subject" ? "md:col-span-2" : ""}>
       <span className="mb-1.5 block text-xs font-extrabold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
         {f.label}{f.required && <span style={{ color: "#dc2626" }}> *</span>}

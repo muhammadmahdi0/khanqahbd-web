@@ -11,7 +11,7 @@ export async function BooksPage({slug,page,q,series=""}:{slug:string;page:number
   return <div className="pt-4">
     <PageHead title={seriesLabel?`${seriesLabel} — ${langLabel}`:langLabel} bn="কিতাব"
       desc={result.total!==undefined?`${result.total} books — read or download PDF`:"Read or download PDF"}/>
-    <div className="card mb-6 grid gap-5 p-5 lg:grid-cols-3">
+    <div className="card mb-5 grid gap-4 p-4 md:mb-6 md:gap-5 md:p-5 lg:grid-cols-3">
       <div>
         <p className="mb-1.5 text-xs font-extrabold uppercase tracking-widest" style={{color:"var(--muted)"}}>Language</p>
         <div className="flex flex-wrap gap-2">{filters.categories.map(c=>

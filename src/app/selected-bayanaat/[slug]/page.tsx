@@ -9,7 +9,7 @@ export default async function Page({params,searchParams}:
   const p=Math.max(1,parseInt(sp.page??"1",10)||1);
   const [result,info]=await Promise.all([getCategory(slug,p),getCategoryInfo(slug)]);
   const c=catTitle(slug);
-  return <div className="pt-4">
+  return <div className="pt-3 md:pt-4">
     <PageHead title={info?.title||c.title} bn={c.bn}
       desc={result.total!==undefined?`${result.total} audios`:undefined}/>
     <div className="mb-6 flex justify-center gap-2">
