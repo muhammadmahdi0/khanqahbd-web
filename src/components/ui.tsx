@@ -166,3 +166,29 @@ export function BookGrid({items}:{items:Item[]}){
         </div></div></article>)}
   </div>;
 }
+
+export function NumberedCard({title,bn,desc,href,items,detailBase="/bayan"}:
+  {title:string;bn?:string;desc?:string;href:string;items:Item[];detailBase?:string}){
+  return <div className="card flex h-full flex-col p-5 md:p-6">
+    <div className="flex items-center gap-3">
+      <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full" style={{background:"var(--brand-soft)",color:"var(--teal)"}}><BookOpen size={19}/></span>
+      <div className="min-w-0">
+        <h3 className="truncate text-[17px] font-extrabold tracking-tight">{title}</h3>
+        {bn&&<p className="bn truncate text-[13px]" style={{color:"var(--muted)"}}>{bn}{desc?` · ${desc}`:""}</p>}
+      </div>
+    </div>
+    <ul className="mt-4 flex-1">
+      {items.slice(0,5).map((i,n)=><li key={i.id+n} className="flex items-center gap-3 border-b py-3 last:border-0" style={{borderColor:"var(--border)"}}>
+        <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-[11px] font-extrabold" style={{background:"var(--surface2)",color:"var(--gold-dark)"}}>{String(n+1).padStart(2,"0")}</span>
+        <div className="min-w-0 flex-1">
+          <Link href={`${detailBase}/${i.id}`} className="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-snug hover:text-[var(--teal)]" title={i.title}>{i.title}</Link>
+          {i.date&&<p className="mt-0.5 text-[11px] font-bold uppercase tracking-widest" style={{color:"var(--gold-dark)"}}>{String(i.date).slice(0,10)}</p>}
+        </div>
+        <PlayButton item={i} queue={items} size={40}/>
+      </li>)}
+      {!items.length&&<li className="py-6 text-center text-sm" style={{color:"var(--muted)"}}>Latest {title.toLowerCase()} will appear here soon.</li>}
+    </ul>
+    <Link href={href} className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-widest" style={{color:"var(--gold-dark)"}}>
+      View More <ChevronRight size={14}/></Link>
+  </div>;
+}

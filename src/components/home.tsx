@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { BookOpen, CalendarDays, Download, Headphones, Mail, MapPin, MessageCircle, Play, Radio, Search, Send, Smartphone, X } from "lucide-react";
+import { BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, Download, Headphones, Mail, MapPin, MessageCircle, Pause, Play, Radio, Search, Send, Smartphone, X } from "lucide-react";
 import { SAFAR, SCHEDULE, SITE } from "@/lib/site";
 import type { Banner, Item, NextMajlis, SafarItem } from "@/lib/api";
 import { usePlayer } from "./chrome";
@@ -15,37 +15,29 @@ const SLIDES=[
 ];
 export function Hero({banners=[{image:SITE.banner2}]}:{banners?:Banner[]}){
   const slides = banners.length>=3
-    ? banners.slice(0,6).map((b,n)=>({src:b.image,link:b.link,...SLIDES[n%3]}))
-    : SLIDES.map(s=>({src:banners[0]?.image||SITE.banner2,link:banners[0]?.link,...s}));
+    ? banners.slice(0,6).map(b=>({src:b.image,link:b.link}))
+    : [{src:banners[0]?.image||SITE.banner2,link:banners[0]?.link}];
   const [i,setI]=useState(0);
   useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%slides.length),6000);return()=>clearInterval(t);},[slides.length]);
-  const s=slides[i%slides.length];
-  return <section className="mt-3 md:mt-4">
-    {/* banner shown clean and whole — no text, gradient or buttons over it */}
-    <div className="relative -mx-3 aspect-[2000/594] overflow-hidden bg-white shadow-xl sm:mx-0 sm:rounded-[2rem]" style={{border:"1px solid var(--gold)"}}>
-      {slides.map((sl,n)=>{const img=<Image key={sl.src+n} src={sl.src} alt="Khanqah Imdadia Ashrafia Akhtaria banner" fill priority={n===0} sizes="1280px"
-        className="object-cover transition-opacity duration-700" style={{opacity:n===i%slides.length?1:0}}/>;
-        return sl.link&&n===i%slides.length
+  const cur=i%slides.length;
+  return <section className="relative -mx-3 mt-0 sm:-mx-5 lg:-mx-8">
+    <h1 className="sr-only">Hazrat Maulana Shah Abdul Matin Bin Hussain Sahib (db) — Khanqah Imdadia Ashrafia Akhtaria</h1>
+    {/* banner carousel clean and whole — no text/buttons over the artwork except carousel controls */}
+    <div className="relative aspect-[2000/594] w-full overflow-hidden bg-white">
+      {slides.map((sl,n)=>{const img=<Image key={sl.src+n} src={sl.src} alt="Khanqah Imdadia Ashrafia Akhtaria banner" fill priority={n===0} sizes="1400px"
+        className="object-cover transition-opacity duration-700" style={{opacity:n===cur?1:0}}/>;
+        return sl.link&&n===cur
           ? <a key={sl.src+n} href={sl.link} target="_blank" rel="noreferrer" aria-label="Open banner link" className="absolute inset-0">{img}</a>
           : img;})}
-    </div>
-    <div className="mt-3 flex justify-center gap-2" role="tablist" aria-label="Hero slides">
-      {slides.map((x,n)=><button key={x.src+n} role="tab" aria-selected={n===i} aria-label={`Banner ${n+1}`} onClick={()=>setI(n)}
-        className="h-2 rounded-full transition-all" style={{width:n===i?32:10,background:n===i?"var(--gold)":"var(--border)"}}/>)}
-    </div>
-    <div className="card pattern relative mt-3 overflow-hidden px-5 py-6 text-center md:mt-5 md:px-10 md:py-9">
-      <p className="ar text-xl md:text-2xl" style={{color:"var(--gold-dark)"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <p className="eyebrow mt-3">{s.tag}</p>
-      <h1 className="mx-auto mt-2 max-w-3xl text-[25px] font-extrabold leading-[1.15] tracking-tight md:text-[42px]">
-        Hazrat Maulana Shah <span className="gold-grad">Abdul Matin</span> Bin Hussain Sahib <span className="text-xl align-middle md:text-2xl">(db)</span></h1>
-      <p className="mt-3 flex flex-wrap justify-center gap-2">{SITE.titles.map(t=>
-        <span key={t} className="rounded-full border px-3 py-1 text-xs font-semibold" style={{borderColor:"var(--border)",color:"var(--muted)"}}>{t}</span>)}</p>
-      <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed" style={{color:"var(--muted)"}}>{SITE.lineage}</p>
-      <div className="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3 md:mt-6 md:flex md:flex-wrap md:justify-center md:gap-3">
-        <Link href="#live" className="btn btn-gold justify-center"><Radio size={17}/> Live Broadcasting</Link>
-        <Link href="/bayanaat/waiz/maulana-shah-abdul-mateen-sahib" className="btn btn-teal justify-center"><Headphones size={17}/> Listen Bayan</Link>
-        <Link href="/books/category/bangla-books" className="btn btn-ghost justify-center"><BookOpen size={17}/> Books</Link>
-      </div>
+      {slides.length>1&&<>
+        <button aria-label="Previous banner" onClick={()=>setI((cur-1+slides.length)%slides.length)}
+          className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/55"><ChevronLeft size={20}/></button>
+        <button aria-label="Next banner" onClick={()=>setI((cur+1)%slides.length)}
+          className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/55"><ChevronRight size={20}/></button>
+        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/35 px-2.5 py-1.5 backdrop-blur" role="tablist" aria-label="Hero slides">
+          {slides.map((x,n)=><button key={x.src+n} role="tab" aria-selected={n===cur} aria-label={`Banner ${n+1}`} onClick={()=>setI(n)}
+            className="h-2 rounded-full transition-all" style={{width:n===cur?22:8,background:n===cur?"#e6c67c":"rgba(255,255,255,.65)"}}/>)}
+        </div></>}
     </div>
   </section>;
 }
@@ -110,33 +102,33 @@ export function LiveAndCountdown({live:initialLive,url,nextMajlis:apiNextMajlis}
   const diff=Math.max(0,+next.at-+now);
   const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;
   const isCurrent=current?.category==="live";
-  return <section id="live" className="mt-5 grid gap-3 scroll-mt-24 md:mt-6 md:gap-4 lg:grid-cols-5">
-    <div className="pattern flex min-h-[13.5rem] flex-col rounded-3xl p-5 text-white md:min-h-0 md:rounded-[2rem] md:p-6 lg:col-span-3" style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-xl font-extrabold"><Radio style={{color:"#e6c67c"}}/> Live Broadcasting</h2>
-        <span className="flex items-center gap-2 rounded-full px-3 py-1 text-xs font-extrabold tracking-widest"
-          style={{background:live?"rgba(34,197,94,.18)":"rgba(255,255,255,.12)",color:live?"#4ade80":"#fff",border:live?"1px solid rgba(74,222,128,.6)":"1px solid rgba(255,255,255,.2)"}}>
-          <span className={`h-2 w-2 rounded-full bg-white ${live?"live-dot":"opacity-50"}`}/>{live?"ON AIR":"OFFAIR"}</span>
+  return <section id="live" className="pattern relative mt-5 scroll-mt-24 overflow-hidden rounded-[20px] p-5 text-white shadow-xl md:mt-7 md:p-7" style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
+    <div className="grid items-center gap-5 md:grid-cols-[1fr_auto_1fr]">
+      <div className="text-center md:text-left">
+        <p className="eyebrow !text-[#e6c67c]">Next Majlis</p>
+        <h2 className="mt-1.5 text-xl font-extrabold md:text-2xl">{next.label}</h2>
+        <p className="mt-1 text-sm text-white/75">{next.when}</p>
+        <p className="mt-2 text-sm font-bold tabular-nums" style={{color:"#e6c67c"}}>
+          Starts in {dd>0?`${dd}d `:""}{String(hh).padStart(2,"0")}h {String(mm).padStart(2,"0")}m {String(ss).padStart(2,"0")}s</p>
       </div>
-      <p className="bn mb-5 mt-2 text-white/80">{live?"সরাসরি মজলিস চলছে — এখনই শুনুন।":"এই মুহূর্তে সরাসরি সম্প্রচার বন্ধ আছে। পরবর্তী মজলিসে আবার শুনতে পারবেন, ইনশাআল্লাহ।"}</p>
-      <button disabled={!live||!streamUrl} onClick={()=>isCurrent?toggle():streamUrl&&play({id:"live",title:"Live Broadcasting — KhanqahBD",file:streamUrl,category:"live"})}
-        className="btn btn-gold mt-auto self-start disabled:cursor-not-allowed disabled:opacity-45" style={{marginTop:"auto"}}>
-        <Play size={17}/> {live?(isCurrent&&playing?"Pause Live":"Play Live"):"Live is Offair"}</button>
-    </div>
-    <div className="card flex min-h-[13.5rem] flex-col p-5 md:min-h-0 md:p-6 lg:col-span-2">
-      <h2 className="flex items-center gap-2 text-lg font-extrabold"><CalendarDays style={{color:"var(--gold)"}}/> Next Majlis</h2>
-      <p className="mt-1 font-bold" style={{color:"var(--teal)"}}>{next.label}</p>
-      <p className="text-sm" style={{color:"var(--muted)"}}>{next.when}</p>
-      <div className="mb-4 mt-4 grid grid-cols-4 gap-2 text-center">
-        {[[dd,"Days"],[hh,"Hours"],[mm,"Mins"],[ss,"Secs"]].map(([v,l])=>
-          <div key={l} className="rounded-2xl py-3" style={{background:"var(--surface2)"}}>
-            <p className="text-2xl font-extrabold tabular-nums">{String(v).padStart(2,"0")}</p>
-            <p className="text-[10px] font-bold uppercase tracking-widest" style={{color:"var(--muted)"}}>{l}</p></div>)}
+      <div className="flex flex-col items-center gap-2.5">
+        <button disabled={!live||!streamUrl} aria-label={live?"Play live broadcast":"Live is offair"}
+          onClick={()=>isCurrent?toggle():streamUrl&&play({id:"live",title:"Live Broadcasting — KhanqahBD",file:streamUrl,category:"live"})}
+          className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full text-white transition disabled:cursor-not-allowed disabled:opacity-50"
+          style={{background:"rgba(255,255,255,.08)",border:`2px solid ${live?"#22c55e":"rgba(255,255,255,.35)"}`,boxShadow:live?"0 0 0 8px rgba(34,197,94,.15)":"none"}}>
+          {isCurrent&&playing?<Pause size={30}/>:<Play size={30} className="ml-1"/>}</button>
+        <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.22em]">
+          <span className={`h-2 w-2 rounded-full ${live?"live-dot":"opacity-50"}`} style={{background:live?"#22c55e":"#fff"}}/>
+          {live?"Broadcasting Now":"Live Offair"}</p>
+        <p className="bn max-w-[16rem] text-center text-[13px] text-white/70">{live?"সরাসরি মজলিস চলছে — এখনই শুনুন।":"এই মুহূর্তে সরাসরি সম্প্রচার বন্ধ আছে।"}</p>
       </div>
-      <button className="btn btn-teal mt-auto w-full justify-center" style={{marginTop:"auto"}} onClick={()=>setModal(true)}><MapPin size={16}/> Schedule &amp; Map</button>
+      <div className="flex flex-col items-center gap-3 md:items-end">
+        <button className="btn border border-white/35 bg-white/10 text-white" onClick={()=>setModal(true)}><MapPin size={16}/> Full Schedule</button>
+        <Link href="/bayanaat/waiz/maulana-shah-abdul-mateen-sahib" className="btn btn-gold"><Headphones size={16}/> Listen Bayan</Link>
+      </div>
     </div>
     {modal&&<div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label="Schedule and map" onClick={()=>setModal(false)}>
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6" style={{background:"var(--surface)"}} onClick={e=>e.stopPropagation()}>
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6" style={{background:"var(--surface)",color:"var(--text)"}} onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between"><h3 className="text-xl font-extrabold">Majlis Schedule &amp; Map</h3>
           <button className="icon-btn" onClick={()=>setModal(false)} aria-label="Close"><X size={17}/></button></div>
         <div className="mt-4 space-y-3">{SCHEDULE.map(s=>
@@ -240,4 +232,65 @@ export function QuickAccess(){
       style={{borderRightWidth:n%6!==5?1:0,borderBottomWidth:1}}>
       <span className="text-[11px] font-extrabold" style={{color:"var(--gold-dark)"}}>{String(n+1).padStart(2,"0")}</span>{label}</Link>)}
   </nav>;
+}
+
+export function SearchBand(){
+  const [q,setQ]=useState(""); const router=useRouter();
+  return <section className="mt-5 rounded-[20px] px-4 py-6 md:mt-7 md:py-8" style={{background:"#132232"}}>
+    <form role="search" className="mx-auto flex max-w-2xl items-center gap-2 rounded-full bg-white p-1.5 pl-5 shadow-lg"
+      onSubmit={e=>{e.preventDefault();if(q.trim())router.push(`/search?q=${encodeURIComponent(q.trim())}`);}}>
+      <Search size={19} className="flex-none" style={{color:"#5b6b7c"}}/>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search bayan, kobita, books…" aria-label="Search"
+        className="min-w-0 flex-1 bg-transparent text-[15px] text-[#11273e] outline-none placeholder:text-[#5b6b7c]"/>
+      <button className="btn btn-gold flex-none !px-5">Search</button>
+    </form>
+  </section>;
+}
+export function ExploreStrip(){
+  const links=[["Bayanaat & Majalis","#bayanaat"],["Latest Clips","#clips"],["Featured Books","#books"],
+    ["Safar & Series","#safar"],["Posters","#posters"],["Take KhanqahBD With You","#app"]];
+  return <nav aria-label="Explore this page" className="card mt-4 flex gap-1 overflow-x-auto p-2">
+    {links.map(([label,href])=><a key={href} href={href}
+      className="flex-none rounded-full px-4 py-2.5 text-sm font-semibold transition hover:bg-[var(--surface2)]" style={{color:"var(--muted)"}}>{label}</a>)}
+  </nav>;
+}
+export function AppPromo(){
+  return <section id="app" className="card mt-9 scroll-mt-24 overflow-hidden md:mt-12">
+    <div className="grid items-center gap-6 p-6 md:grid-cols-2 md:p-10">
+      <div>
+        <p className="eyebrow">Mobile App</p>
+        <h2 className="mt-2 text-[24px] font-extrabold tracking-tight md:text-[32px]">Take KhanqahBD With You</h2>
+        <ul className="mt-4 space-y-2.5 text-[15px]" style={{color:"var(--muted)"}}>
+          {["Listen to bayan & live majlis anywhere","Bayan, kobita, books and posters in one app","Free on Android and iPhone"].map(t=>
+            <li key={t} className="flex items-center gap-2.5"><span className="flex h-6 w-6 flex-none items-center justify-center rounded-full" style={{background:"var(--brand-soft)",color:"var(--teal)"}}><Check size={14}/></span>{t}</li>)}
+        </ul>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={SITE.play} target="_blank" rel="noreferrer" className="btn btn-teal"><Smartphone size={16}/> Google Play</a>
+          <a href={SITE.appStore} target="_blank" rel="noreferrer" className="btn btn-ghost"><Smartphone size={16}/> App Store</a>
+        </div>
+      </div>
+      <div className="mx-auto w-52 overflow-hidden rounded-[2rem] border-4 shadow-2xl md:w-60" style={{borderColor:"#132232"}}>
+        <Image src={SITE.banner2} alt="KhanqahBD app" width={480} height={960} className="aspect-[9/16] w-full object-cover"/>
+      </div>
+    </div>
+  </section>;
+}
+export function VisitPanel(){
+  return <section className="pattern relative mt-9 overflow-hidden rounded-[20px] p-6 text-white md:mt-12 md:p-10" style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
+    <p className="eyebrow !text-[#e6c67c]">Visit</p>
+    <h2 className="mt-2 max-w-2xl text-[24px] font-extrabold leading-tight tracking-tight md:text-[32px]">{SITE.khanqah}</h2>
+    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80">{SITE.hazrat} — {SITE.titles.join(" · ")}. {SITE.lineage}</p>
+    <div className="mt-6 grid gap-3 sm:grid-cols-3">
+      {SCHEDULE.map(s=><div key={s.day} className="rounded-2xl border border-white/15 bg-white/5 p-4">
+        <p className="font-extrabold" style={{color:"#e6c67c"}}>{s.day}</p>
+        <p className="mt-0.5 text-[13px] text-white/70">{s.place}</p>
+        {s.items.map(i=><p key={i} className="mt-1 text-sm font-semibold">{i}</p>)}
+      </div>)}
+    </div>
+    <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/85">
+      <span className="flex items-center gap-2"><MapPin size={16} style={{color:"#e6c67c"}}/>{SITE.address}</span>
+      <a className="flex items-center gap-2 hover:text-[#e6c67c]" href={SITE.whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp {SITE.whatsappLabel}</a>
+      <a className="flex items-center gap-2 hover:text-[#e6c67c]" href={`mailto:${SITE.email}`}><Mail size={16}/> {SITE.email}</a>
+    </p>
+  </section>;
 }

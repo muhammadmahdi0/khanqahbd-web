@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Info, MailQuestion } from "lucide-react";
 import { getFallbackBooks, getHome, getNextMajlis, KNOWN_BANNERS, type Item } from "@/lib/api";
-import { AudioList, ClipGrid, PosterGrid, SectionHead } from "@/components/ui";
-import { ContactAppSearch, Hero, LiveAndCountdown, QuickAccess, QuoteBanner, SafarList } from "@/components/home";
+import { AudioList, ClipGrid, NumberedCard, PosterGrid, SectionHead } from "@/components/ui";
+import { AppPromo, ContactAppSearch, ExploreStrip, Hero, LiveAndCountdown, QuickAccess, QuoteBanner, SafarList, SearchBand, VisitPanel } from "@/components/home";
 import { PopupModal, SubscribeForm } from "@/components/forms";
 
 export const revalidate = 600;
@@ -42,24 +42,30 @@ export default async function Home() {
     <LiveAndCountdown live={false} url="https://api.khanqahbd.com/live"
       nextMajlis={nextMajlisApi ?? home?.nextMajlis ?? null} />
     <QuickAccess />
-    <ContactAppSearch />
+    <SearchBand />
+    <ExploreStrip />
     <QuoteBanner doc={home?.latestLandscape ?? null} />
 
-    <Section title="Juma Lectures" bn="জুমার বয়ান" desc="Before Juma Bayan and After Juma Majlis"
-      href={cat("juma-bayan")} items={home?.jumaBayan ?? []} />
-    <Section title="Monthly Ijtima Lectures" bn="মাসিক ইজতেমা"
-      href={cat("mashik-ijtima")} items={home?.ijtimaBayan ?? []} />
-    <Section title="Khanqah Majalis" bn="খানকাহ মজলিস" desc="Khanqah Majlis and Talks"
-      href={cat("khanqah-majlis")} items={home?.khanqahMajalis ?? []} />
-    <Section title="Safar Lectures" bn="সফরের বয়ান" desc="Safar Bayan"
-      href={cat("safar-bayan")} items={home?.safarBayan ?? []} />
-    <Section title="Important Lectures" bn="গুরুত্বপূর্ণ বয়ান" desc="Important Audios"
-      href={cat("important-audios")} items={home?.importantMajalis ?? []} />
-    <Section title="Weekly Majalis" bn="সাপ্তাহিক মজলিস" desc="Tuesday Majlis"
-      href={cat("tuesday-majlis")} items={home?.tuesdayMajalis ?? []} />
+    <section id="bayanaat" className="mt-10 scroll-mt-24 md:mt-14">
+      <SectionHead title="Bayanaat and Majalis" bn="বয়ান ও মজলিস" href="/bayanaat/waiz/maulana-shah-abdul-mateen-sahib" />
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <NumberedCard title="Juma Lectures" bn="জুমার বয়ান" desc="Before & After Juma"
+          href={cat("juma-bayan")} items={home?.jumaBayan ?? []} />
+        <NumberedCard title="Khanqah Majalis" bn="খানকাহ মজলিস"
+          href={cat("khanqah-majlis")} items={home?.khanqahMajalis ?? []} />
+        <NumberedCard title="Monthly Ijtima" bn="মাসিক ইজতেমা"
+          href={cat("mashik-ijtima")} items={home?.ijtimaBayan ?? []} />
+        <NumberedCard title="Weekly Majalis" bn="সাপ্তাহিক মজলিস" desc="Tuesday Majlis"
+          href={cat("tuesday-majlis")} items={home?.tuesdayMajalis ?? []} />
+        <NumberedCard title="Important Lectures" bn="গুরুত্বপূর্ণ বয়ান"
+          href={cat("important-audios")} items={home?.importantMajalis ?? []} />
+        <NumberedCard title="Urdu Bayan" bn="উর্দু বয়ান"
+          href={cat("urdu-bayan")} items={home?.urduBayan ?? []} />
+      </div>
+    </section>
 
-    <section className="mt-9 md:mt-12">
-      <SectionHead title="Short Audio Clips" bn="ছোট ক্লিপ" href="/clips/category/mp4-clips" />
+    <section id="clips" className="mt-10 scroll-mt-24 md:mt-14">
+      <SectionHead title="Latest Clips" bn="ছোট ক্লিপ" href="/clips/category/mp4-clips" />
       {home?.clips?.length ? <ClipGrid items={home.clips.slice(0, 10)} />
       : <div className="card flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <p className="text-sm" style={{ color: "var(--muted)" }}>Mp4 clips will appear here as soon as live data connects.</p>
@@ -67,27 +73,35 @@ export default async function Home() {
         </div>}
     </section>
 
-    <section className="mt-9 md:mt-12">
-      <SectionHead title="Deeni Safar" bn="দ্বীনি সফর" href="/asfaar" />
+    <section id="safar" className="mt-10 scroll-mt-24 md:mt-14">
+      <SectionHead title="Deeni Safar" bn="দ্বীনি সফর" desc="Safar lectures and journeys" href="/asfaar" />
       <SafarList items={home?.asfaars} />
+      <div className="mt-4">
+        <NumberedCard title="Safar Lectures" bn="সফরের বয়ান" href={cat("safar-bayan")} items={home?.safarBayan ?? []} />
+      </div>
     </section>
 
-    <Section title="Urdu Bayan" bn="উর্দু বয়ান" href={cat("urdu-bayan")} items={home?.urduBayan ?? []} />
-    <Section title="Bangla Kobita" bn="বাংলা কবিতা" href={cat("bangla-kobita")}
-      items={home?.ashaars ?? []} detailBase="/ashaar" />
-    <Section title="Urdu Ashaar" bn="উর্দু আশআর" href={cat("urdu-ashar")}
-      items={home?.urduAshar ?? []} detailBase="/ashaar" />
+    <section className="mt-10 md:mt-14">
+      <SectionHead title="Kobita & Ashaar" bn="কবিতা ও আশআর" href="/ashaars" />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <NumberedCard title="Bangla Kobita" bn="বাংলা কবিতা" href={cat("bangla-kobita")}
+          items={home?.ashaars ?? []} detailBase="/ashaar" />
+        <NumberedCard title="Urdu Ashaar" bn="উর্দু আশআর" href={cat("urdu-ashar")}
+          items={home?.urduAshar ?? []} detailBase="/ashaar" />
+      </div>
+    </section>
 
-    <section className="mt-9 md:mt-12">
-      <SectionHead title="Books" bn="কিতাব" desc="Bangla · Urdu · English" href="/books/category/bangla-books" />
-      <div className="no-scrollbar -mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-2 sm:-mx-4 sm:gap-4 sm:px-4">
-        {books.map((b) => <article key={b.id} className="card flex w-36 flex-none snap-start flex-col overflow-hidden sm:w-40 transition hover:-translate-y-1">
+    <section id="books" className="mt-10 scroll-mt-24 md:mt-14">
+      <SectionHead title="Featured Books" bn="কিতাব" desc="Bangla · Urdu · English" href="/books/category/bangla-books" />
+      <div className="no-scrollbar -mx-3 flex snap-x gap-4 overflow-x-auto px-3 pb-3 sm:-mx-5 sm:px-5 lg:-mx-8 lg:px-8"
+        style={{ borderBottom: "2px solid var(--gold)" }}>
+        {books.map((b) => <article key={b.id} className="flex w-36 flex-none snap-start flex-col sm:w-40">
           <a href={b.file ? `https://docs.google.com/viewer?url=${encodeURIComponent(b.file)}` : undefined}
-            target="_blank" rel="noreferrer" className="relative block aspect-[3/4]" aria-label={`Read ${b.title}`}
+            target="_blank" rel="noreferrer" className="relative block aspect-[3/4] overflow-hidden rounded-md shadow-lg transition hover:-translate-y-1" aria-label={`Read ${b.title}`}
             style={{ background: "linear-gradient(165deg,#1d344c,#132232)" }}>
             {b.image && <Image src={b.image} alt={`Cover of ${b.title}`} fill sizes="160px" className="object-cover" />}
           </a>
-          <p className="line-clamp-2 min-h-[3.4rem] p-3 text-sm font-bold leading-snug" title={b.title}>{b.title}</p>
+          <p className="line-clamp-2 min-h-[3.4rem] px-1 pt-3 text-sm font-bold leading-snug" title={b.title}>{b.title}</p>
         </article>)}
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -96,16 +110,25 @@ export default async function Home() {
       </div>
     </section>
 
-    <Section title="Zikr Majalis" bn="যিকির মজলিস" href={cat("zikr-majlis")} items={home?.zikrMajalis ?? []} />
-    <Section title="Malfuzat" bn="মালফুজাত" href={cat("malfuzat")} items={home?.malfuzat ?? []} />
+    <section className="mt-10 md:mt-14">
+      <SectionHead title="Zikr & Malfuzat" bn="যিকির ও মালফুজাত" href={cat("zikr-majlis")} />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <NumberedCard title="Zikr Majalis" bn="যিকির মজলিস" href={cat("zikr-majlis")} items={home?.zikrMajalis ?? []} />
+        <NumberedCard title="Malfuzat" bn="মালফুজাত" href={cat("malfuzat")} items={home?.malfuzat ?? []} />
+      </div>
+    </section>
 
-    <section className="mt-9 md:mt-12">
+    <section id="posters" className="mt-10 scroll-mt-24 md:mt-14">
       <SectionHead title="Posters" bn="পোস্টার" href="/documents/bangla" />
       {home?.docs?.length ? <PosterGrid items={home.docs.slice(0, 8)} /> : null}
     </section>
 
-    <section className="mt-10 grid md:mt-14 gap-4 md:grid-cols-2">
-      <div className="pattern flex h-full min-h-[12rem] flex-col rounded-3xl p-5 text-white md:min-h-0 md:rounded-[2rem] md:p-8"
+    <ContactAppSearch />
+    <AppPromo />
+    <VisitPanel />
+
+    <section className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2">
+      <div className="pattern flex h-full min-h-[12rem] flex-col rounded-[20px] p-5 text-white md:min-h-0 md:p-8"
         style={{ background: "linear-gradient(140deg,#132232,#26415a)" }}>
         <h2 className="text-xl font-extrabold">Subscribe for Updates</h2>
         <p className="bn mt-1.5 text-sm text-white/80">নতুন বয়ান ও মজলিসের খবর ইমেইলে পেতে সাবস্ক্রাইব করুন।</p>

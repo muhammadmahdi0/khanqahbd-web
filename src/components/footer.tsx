@@ -14,7 +14,7 @@ export default function Footer(){
         <p className="ar mt-3 text-lg" style={{color:"#e6c67c"}}>تزکیۂ نفس</p>
       </div>
       <nav aria-label="Footer">
-        <p className="mb-3 text-sm font-extrabold uppercase tracking-widest" style={{color:"#e6c67c"}}>Quick Links</p>
+        <p className="mb-3 text-sm font-extrabold uppercase tracking-widest" style={{color:"#e6c67c"}}>Listen</p>
         <ul className="space-y-2 text-sm text-white/85">
           {NAV.map(n=><li key={n.label}><Link className="hover:text-[#e6c67c]" href={n.href}>{n.label}</Link></li>)}
           <li><Link className="hover:text-[#e6c67c]" href="/asfaar">DEENI SAFAR</Link></li>
@@ -24,7 +24,7 @@ export default function Footer(){
         </ul>
       </nav>
       <div>
-        <p className="mb-3 text-sm font-extrabold uppercase tracking-widest" style={{color:"#e6c67c"}}>Contact</p>
+        <p className="mb-3 text-sm font-extrabold uppercase tracking-widest" style={{color:"#e6c67c"}}>Visit</p>
         <ul className="space-y-3 text-sm text-white/85">
           <li className="flex gap-2"><MapPin size={16} className="mt-0.5 flex-none"/>{SITE.address}</li>
           <li><a className="flex gap-2 hover:text-[#e6c67c]" href={SITE.whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp {SITE.whatsappLabel}</a></li>
@@ -33,7 +33,7 @@ export default function Footer(){
         </ul>
       </div>
       <div>
-        <p className="mb-3 text-sm font-extrabold uppercase tracking-widest" style={{color:"#e6c67c"}}>Mobile App</p>
+        <p className="mb-3 text-sm font-extrabold uppercase tracking-widest" style={{color:"#e6c67c"}}>Read &amp; App</p>
         <div className="space-y-2.5">
           <a href={SITE.play} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-white/25 px-4 py-3 text-sm font-semibold hover:border-[#e6c67c]">
             <Smartphone size={18}/> Get it on Google Play</a>
