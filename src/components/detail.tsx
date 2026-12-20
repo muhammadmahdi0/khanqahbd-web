@@ -31,7 +31,7 @@ export function AudioDetail({item,backHref,backLabel,sharePath}:{item:Item;backH
     .filter(r=>r[2]) as [typeof Eye,string,string][];
   return <div className="mx-auto max-w-3xl pt-4">
     <Link href={backHref} className="text-sm font-bold hover:text-[var(--gold)]">← {backLabel}</Link>
-    <div className="pattern mt-4 rounded-3xl p-5 text-white md:rounded-[2rem] md:p-10" style={{background:"linear-gradient(140deg,#26415a,#1d344c 55%,#040c16)"}}>
+    <div className="pattern mt-4 rounded-3xl p-5 text-white md:rounded-[2rem] md:p-10" style={{background:"linear-gradient(140deg,#132232,#26415a)"}}>
       <p className="ar text-center text-xl" style={{color:"#e6c67c"}}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <h1 className="mt-3 text-center text-[21px] font-extrabold leading-snug md:text-3xl">{item.title}</h1>
       <p className="mt-2 text-center text-sm text-white/75">{SITE.hazrat}</p>
